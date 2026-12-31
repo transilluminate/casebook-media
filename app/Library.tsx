@@ -43,7 +43,7 @@ export function Library({ items, onDeleted }: { items: Item[]; onDeleted: (id: s
               <strong class="card__title">{i.title}</strong>
               <span class="card__meta">{KIND[i.kind]} · {m.length ? plural(m.length, 'label') : 'no labels'}{m.length ? (i.checked ? ' · checked' : ' · not checked') : ''}{drafts.has(i.id) ? ' · unsaved changes' : ''}</span>
               <span class="card__meta">{i.licence}</span>
-              {there && <span class="card__meta">{there.cases.length ? <>Used in Casebook: <strong>{there.cases.join(', ')}</strong></> : 'In Casebook, not used yet'}</span>}
+              {there && <span class="card__meta">{there.cases.length ? <>Used in Casebook: <strong>{there.cases.length > 1 ? plural(there.cases.length, 'case') : there.cases[0]}</strong></> : 'In Casebook, not used yet'}</span>}
             </span>
           </a>{!DEMO && <button type="button" class="icon-button card__delete" aria-label={`Delete ${i.title}`} title="Delete" onClick={() => setGoing(i)}><Trash2 size={18} aria-hidden="true" /></button>}</li>); })}
       </ul>
