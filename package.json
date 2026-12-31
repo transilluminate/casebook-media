@@ -21,7 +21,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "casebook-core": "github:transilluminate/casebook-core#v0.1.0",
+    "casebook-core": "github:transilluminate/casebook-core#v0.2.0",
     "lucide-preact": "1.90.0",
     "omggif": "1.0.10",
     "onnxruntime-web": "1.31.1",

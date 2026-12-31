@@ -10,8 +10,8 @@ html:has(.page--editor), body:has(.page--editor) { overscroll-behavior-x: none; 
 .wordmark:hover, .bar__pages a:hover { background: var(--paper-sunk); }
 .wordmark:focus-visible, .bar__pages a:focus-visible { outline-offset: -3px; }
 .bar__pages { display: flex; align-self: stretch; }
-.bar__pages a { display: flex; align-items: center; gap: var(--space-2); padding: 3px var(--space-4) 0; font-weight: var(--strong); color: var(--ink-muted); white-space: nowrap; text-decoration: none; border-bottom: 3px solid transparent; }
-.bar__pages [aria-current] { color: var(--ink); border-color: var(--accent); }
+.bar__pages a { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-4); font-weight: var(--strong); color: var(--ink-muted); white-space: nowrap; text-decoration: none; }
+.bar__pages [aria-current], .bar__pages a:hover { color: var(--ink); }
 .logo { flex: none; }
 .logo :is(path, rect) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .logo__frame { stroke: var(--ink); stroke-width: 2.4; }
@@ -19,6 +19,8 @@ html:has(.page--editor), body:has(.page--editor) { overscroll-behavior-x: none; 
 .logo__grip { fill: var(--paper-raised); stroke: var(--ink); stroke-width: 2.2; }
 .bar__tools { display: flex; align-items: center; gap: var(--space-2); }
 .bar__settings { margin-left: auto; }
+.bar__settings svg { transition: rotate var(--duration-slide) var(--ease); }
+.bar__settings:hover svg { rotate: 45deg; }
 .bar__tools + .bar__settings { margin-left: 0; }
 
 /* ── Adding a picture ───────────────────────────────────────────────────── */
@@ -91,8 +93,8 @@ html:has(.page--editor), body:has(.page--editor) { overscroll-behavior-x: none; 
 .card__delete { position: absolute; right: var(--space-2); bottom: var(--space-2); color: var(--ink-muted); }
 .card__meta:last-child { padding-inline-end: var(--space-6); }
 /* Lifted a little when it's pointed at. */
-.card { display: flex; flex-direction: column; height: 100%; color: var(--ink); text-decoration: none; overflow: hidden; transition: box-shadow var(--duration), border-color var(--duration); }
-.card:hover { box-shadow: var(--shadow-float); border-color: var(--accent-line); }
+.card { display: flex; flex-direction: column; height: 100%; color: var(--ink); text-decoration: none; overflow: hidden; transition: box-shadow var(--duration), border-color var(--duration), translate var(--duration) var(--ease); }
+.card:hover { translate: 0 -2px; box-shadow: var(--shadow-float); border-color: var(--accent-line); }
 .card:hover .card__title { text-decoration: underline; text-underline-offset: 0.18em; }
 .card__picture { display: grid; place-items: center; height: 11rem; overflow: hidden; background: var(--image-letterbox); border-bottom: 1px solid var(--rule); }
 .card__picture--signal { background: var(--ecg-paper); place-items: center start; }

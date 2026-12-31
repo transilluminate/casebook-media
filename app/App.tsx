@@ -45,7 +45,7 @@ export function Bar({ at, inside, children }: { at?: string; inside?: boolean; c
   return (
     <header class="bar">
       <a class="wordmark" href="#" {...(!inside && { 'aria-label': 'Casebook Media: the library' })} title={inside ? 'Back to the library' : undefined}><Logo size={28} /><span>{inside ? 'Library' : 'Casebook Media'}</span></a>
-      {!inside && !DEMO && <nav class="bar__pages" aria-label="Pages">{PAGES.map(([to, name, Icon]) => <a key={to} href={`#${to}`} aria-current={(PAGES.some(([p]) => p === at) ? at : '') === to ? 'page' : undefined}><Icon size={18} aria-hidden="true" /><span>{name}</span></a>)}</nav>}
+      {!inside && !DEMO && <nav class="bar__pages slides slides--line" aria-label="Pages">{PAGES.map(([to, name, Icon]) => <a key={to} href={`#${to}`} aria-current={(PAGES.some(([p]) => p === at) ? at : '') === to ? 'page' : undefined}><Icon size={18} aria-hidden="true" /><span>{name}</span></a>)}</nav>}
       {children}
       <button type="button" class="icon-button bar__settings" aria-label="Settings" title="Settings" onClick={() => setOpen(true)}><Cog size={20} aria-hidden="true" /></button>
       <Dialog open={open} onClose={() => setOpen(false)} title="Settings"><SettingsFields settings={settings}><label class="option"><input type="checkbox" checked={shortcuts} onChange={(e) => settings.update({ shortcuts: e.currentTarget.checked })} />Single-key shortcuts</label></SettingsFields></Dialog>

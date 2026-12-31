@@ -484,7 +484,7 @@ export function Editor({ start, onSaved }: { start: Item; onSaved: (i: Item) => 
   /** Where what's chosen was a frame ago, to line it up by. */
   const before = !clip || playing || cut || !ghost || hidden || absent || (frame === first && !trim) ? [] : shapesIn(picked).flatMap((s) => { const f = frame === first ? last : frame - 1; return !unseen.has(s.id) && isOn(s, f) ? [clip.placed(s as never, f, frame)].filter((x) => x !== null).map((shape) => ({ id: s.id, shape })) : []; });
   const facing = (shape && desk?.facing?.(shape as never)) ?? null, turnedOf = desk?.turned;
-  const homely = picked.some((n) => HOMES.includes(n.id)), opsRow = (name: string, work: (op?: Op) => void, set?: (op?: Op) => boolean, other?: string) => <div class="details__combine"><p aria-hidden="true"><strong>Combine</strong>{other && ` with ${other}`}</p><span class="ops ops--fill" role="group" aria-label={name}>{OPS.map(([op, word, Icon]) => <button key={word} type="button" class="tool" aria-pressed={set?.(op)} onClick={() => work(op)}><Icon size={16} aria-hidden="true" />{word}</button>)}</span></div>;
+  const homely = picked.some((n) => HOMES.includes(n.id)), opsRow = (name: string, work: (op?: Op) => void, set?: (op?: Op) => boolean, other?: string) => <div class="details__combine"><p aria-hidden="true"><strong>Combine</strong>{other && ` with ${other}`}</p><span class="ops ops--fill slides" role="group" aria-label={name}>{OPS.map(([op, word, Icon]) => <button key={word} type="button" class="tool" aria-pressed={set?.(op)} onClick={() => work(op)}><Icon size={16} aria-hidden="true" />{word}</button>)}</span></div>;
   const unlock = () => setLocks(new Set([...locks].filter((id) => !all([find(marks, id)].filter((n) => n !== undefined)).some((n) => inside.has(n.id)))));
   /** Buttons that each do something, side by side; nothing if there are none. */
   const cells = (name: string, of: ComponentChildren[]) => { const some = of.filter((x) => !!x); return some.length ? <div class="cells" role="group" aria-label={name}>{some}</div> : null; };
@@ -493,7 +493,7 @@ export function Editor({ start, onSaved }: { start: Item; onSaved: (i: Item) => 
   /** What can be done to what's chosen. */
   const acts: Parameters<typeof Details>[0]['acts'] = !inside.size || !desk ? {} : stuckFast ? { shape: cells('Locked', [<button type="button" class="tool" onClick={unlock}><LockOpen size={16} aria-hidden="true" />Unlock</button>]) } : {
     shape: [
-      canPoint && <div class="details__row"><strong aria-hidden="true">Adjust</strong><span class="ops ops--fill" role="group" aria-label="Adjust"><button type="button" class="tool" aria-pressed={!onPoints} onClick={() => { setPointsOf(null); setGrip(null); }}>Whole</button><button type="button" class="tool" aria-pressed={onPoints} title="Or double-click it" onClick={() => { if (!onPoints) editPoints(); }}>Points</button></span></div>,
+      canPoint && <div class="details__row"><strong aria-hidden="true">Adjust</strong><span class="ops ops--fill slides" role="group" aria-label="Adjust"><button type="button" class="tool" aria-pressed={!onPoints} onClick={() => { setPointsOf(null); setGrip(null); }}>Whole</button><button type="button" class="tool" aria-pressed={onPoints} title="Or double-click it" onClick={() => { if (!onPoints) editPoints(); }}>Points</button></span></div>,
       cells(live ? 'This shape' : 'These shapes', [
         tries?.id === live && live && <button type="button" class="tool" onClick={another}><WandSparkles size={16} aria-hidden="true" />Try another outline</button>,
         picked.length > 1 && !inWhole && <button type="button" class="tool" title="Group (⌘G)" onClick={together}><GroupIcon size={16} aria-hidden="true" />Group</button>,
@@ -508,7 +508,7 @@ export function Editor({ start, onSaved }: { start: Item; onSaved: (i: Item) => 
         {spins.length > 0 && <span class="ops ops--fill">{spins.map(([name, Icon, work]) => <button key={name} type="button" class="tool" aria-label={name} title={name} onClick={() => reform(work)}><Icon size={16} aria-hidden="true" /></button>)}</span>}</div></div>,
     ],
     point: onPoint && <>
-      {corner !== null && <span class="ops ops--fill" role="group" aria-label="This point"><button type="button" class="tool" aria-pressed={corner} onClick={() => set(desk.turn!(shape, grip!, true))}>Corner</button><button type="button" class="tool" aria-pressed={!corner} onClick={() => set(desk.turn!(shape, grip!, false))}>Smooth</button></span>}
+      {corner !== null && <span class="ops ops--fill slides" role="group" aria-label="This point"><button type="button" class="tool" aria-pressed={corner} onClick={() => set(desk.turn!(shape, grip!, true))}>Corner</button><button type="button" class="tool" aria-pressed={!corner} onClick={() => set(desk.turn!(shape, grip!, false))}>Smooth</button></span>}
       {cells('This point', [<button type="button" class="tool" onClick={addNext}>{kind === 'beats' ? 'Add a beat' : 'Add a point'}</button>, <button type="button" class="tool" onClick={dropPoint}>{kind === 'beats' ? 'Remove this beat' : 'Remove this point'}</button>])}
       {canHide && kind !== 'beats' && <label class="option"><input type="checkbox" checked={!!desk.grips(shape, { points: true }).find((g) => g.id === grip!.replace(/[<>]$/, ''))?.hidden} onChange={() => set(desk.hidePoint!(shape, grip!))} />Not visible here</label>}
     </>,
@@ -529,7 +529,7 @@ export function Editor({ start, onSaved }: { start: Item; onSaved: (i: Item) => 
   const panel = !desk ? null : redacting ? <section class="details" aria-labelledby="redact-title">
     <div class="panel__head"><h2 id="redact-title">Redact</h2></div>
     <div class="redact__pick"><span class="redact__colour" style={{ background: trying ?? redacting.colour }} /><p><Pipette size={16} aria-hidden="true" /> Click the picture to pick a colour.</p></div>
-    <span class="ops ops--fill" role="group" aria-label="Colour">{([['Surroundings', redacting.round], ['Black', '#000000'], ['White', '#ffffff']] as const).map(([name, colour]) => <button key={name} type="button" class="tool" aria-pressed={redacting.colour === colour} onClick={() => setRedacting({ ...redacting, colour })}>{name}</button>)}</span>
+    <span class="ops ops--fill slides" role="group" aria-label="Colour">{([['Surroundings', redacting.round], ['Black', '#000000'], ['White', '#ffffff']] as const).map(([name, colour]) => <button key={name} type="button" class="tool" aria-pressed={redacting.colour === colour} onClick={() => setRedacting({ ...redacting, colour })}>{name}</button>)}</span>
     <p>This changes {clip ? 'every frame of the file' : 'the file'}, and can’t be undone.{from && ` The original is still on ${from}.`}</p>
     <div class="panel__go"><button type="button" class="button button--danger" onClick={() => void doneRedact()}>Redact for good</button><button type="button" class="button button--quiet" onClick={() => setRedacting(null)}>Cancel</button></div>
   </section> : crop ? <section class="details" aria-labelledby="crop-title">
@@ -559,7 +559,7 @@ export function Editor({ start, onSaved }: { start: Item; onSaved: (i: Item) => 
     <div class="page page--editor">
       <h1 class="visually-hidden">{item.title}</h1>
       <Bar inside>
-        <div class="tools" role="group" aria-label="Tools">
+        <div class="tools slides" role="group" aria-label="Tools">
           {GROUPS.map((g) => g.filter((t) => tools.includes(t))).filter((g) => g.length).map((g) => <div key={g[0]} class="tools__group">{g.map(toolButton)}</div>)}
           {item.kind === 'image' && <div class="tools__group"><button type="button" class="tool" aria-pressed={!!crop} onClick={() => (crop ? doneCrop() : void startCrop())}><Crop size={18} aria-hidden="true" /><span>Crop</span></button></div>}
           {clip && <div class="tools__group"><button type="button" class="tool" aria-pressed={!!cut} onClick={() => (cut ? doneTrim() : startTrim())}><Scissors size={18} aria-hidden="true" /><span>Trim</span></button></div>}
