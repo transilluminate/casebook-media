@@ -12,7 +12,7 @@ Marks up open-licence medical pictures, clips and ECGs for teaching, and puts th
 
 - `items/` is the owner's library, saved as they work. Change it only through the open page (its MCP server, `/mcp`), and never set `checked`: a clinician does that, and any change to the marks clears it.
 - Tests that count on an item's marks have their own copy in `test/items/`: the real one will change.
-- Work in a worktree (`git worktree add`), not the folder the app runs from. One thread looks after this repo: ask before pushing to `main`.
+- Work in a worktree (`git worktree add`), not the folder the app runs from: the browser tests won't start there while it's open. One thread looks after this repo: ask before pushing to `main`.
 - Colours, type and shared controls come from casebook-core, pinned to a tag in package.json. To change one, change it there.
 - Casebook draws an ECG's marks itself, by the rules in `draw/signal.ts` (which side arrows go, finding beats). Change those in both.
 - Everything needs a licence that allows changes, a credit, and nothing that identifies a patient.
