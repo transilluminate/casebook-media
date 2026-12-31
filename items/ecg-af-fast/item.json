@@ -76,7 +76,7 @@
     },
     {
       "id": "group",
-      "label": "No discernable P waves",
+      "label": "No discernible P waves",
       "describe": "Not \"popping\" P waves. Some leads (V1) have wiggles that can be mistaken... but are they 'convincing'?",
       "shape": "group",
       "children": [
