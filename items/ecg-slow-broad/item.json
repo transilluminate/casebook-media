@@ -1,0 +1,155 @@
+{
+  "format": 2,
+  "id": "ecg-slow-broad",
+  "title": "A 12-lead ECG, rate about 40",
+  "alt": "A 12-lead ECG, about 40 beats a minute: wide complexes, most followed by a tall, pointed wave, with small bumps between that don’t keep time with them",
+  "source": {
+    "site": "figure",
+    "ref": "10.5811/cpcem.2019.5.43118",
+    "url": "https://doi.org/10.5811/cpcem.2019.5.43118",
+    "author": "Diribe N, Le J",
+    "saved": "2026-12-27",
+    "says": "Traced from the ECG as printed, not the original recording: fine detail smaller than about 0.02 mV or 10 ms is lost. A real patient, the one rhythm-slow-broad is traced from: potassium 8.6 mmol/L, third-degree AV block, 39 a minute, QRS 173 ms, peaked T waves (Case report, paragraph 1, and the Image's caption). The paper's title and caption give the diagnosis, so the title and alt here only say what is seen.",
+    "figure": {
+      "paper": "Trimethoprim/Sulfamethoxazole-Induced Bradycardia, Renal Failure, AV-Node Blockers, Shock and Hyperkalemia Syndrome",
+      "journal": "Clinical Practice and Cases in Emergency Medicine 2019",
+      "which": "The Image"
+    }
+  },
+  "licence": "CC BY 4.0",
+  "credit": [
+    {
+      "text": "Diribe N, Le J. "
+    },
+    {
+      "text": "Trimethoprim/Sulfamethoxazole-Induced Bradycardia, Renal Failure, AV-Node Blockers, Shock and Hyperkalemia Syndrome",
+      "url": "https://doi.org/10.5811/cpcem.2019.5.43118"
+    },
+    {
+      "text": ". Clinical Practice and Cases in Emergency Medicine 2019. The Image, traced from the print"
+    }
+  ],
+  "checked": null,
+  "kind": "signal",
+  "media": {
+    "file": "signal.json",
+    "sha256": "c3f81e97452a3f723e5c25625d96ff27277293ba422e3d65471e5081da964b24",
+    "rate": 250,
+    "seconds": 10,
+    "leads": [
+      "I",
+      "II",
+      "III",
+      "aVR",
+      "aVL",
+      "aVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ]
+  },
+  "marks": [
+    {
+      "id": "group-2",
+      "label": "QRS complexes",
+      "colour": "green",
+      "shape": "group",
+      "children": [
+        {
+          "id": "beats",
+          "shape": "beats",
+          "lead": "II",
+          "from": 0,
+          "to": 10,
+          "times": [0.536, 2.224, 3.684, 4.96, 6.64, 7.952, 9.532]
+        }
+      ]
+    },
+    {
+      "id": "group",
+      "label": "P waves",
+      "colour": "blue",
+      "shape": "group",
+      "children": [
+        {
+          "id": "arrow",
+          "shape": "arrow",
+          "lead": "III",
+          "at": 0.001
+        },
+        {
+          "id": "arrow-2",
+          "shape": "arrow",
+          "lead": "III",
+          "at": 0.336
+        },
+        {
+          "id": "arrow-3",
+          "shape": "arrow",
+          "lead": "III",
+          "at": 0.705
+        },
+        {
+          "id": "arrow-4",
+          "shape": "arrow",
+          "lead": "III",
+          "at": 1.079
+        },
+        {
+          "id": "arrow-5",
+          "shape": "arrow",
+          "lead": "III",
+          "at": 1.437
+        },
+        {
+          "id": "arrow-6",
+          "shape": "arrow",
+          "lead": "III",
+          "at": 1.788
+        },
+        {
+          "id": "arrow-7",
+          "shape": "arrow",
+          "lead": "III",
+          "at": 2.086
+        }
+      ]
+    },
+    {
+      "id": "group-3",
+      "label": "T waves",
+      "describe": "Tall & peaked",
+      "colour": "pink",
+      "shape": "group",
+      "children": [
+        {
+          "id": "box",
+          "shape": "box",
+          "lead": "V5",
+          "from": 7.998,
+          "to": 8.445,
+          "mv": [-0.35, 1.19]
+        },
+        {
+          "id": "box-2",
+          "shape": "box",
+          "lead": "II",
+          "from": 8.042,
+          "to": 8.428,
+          "mv": [-0.48, 1.17]
+        },
+        {
+          "id": "box-4",
+          "shape": "box",
+          "lead": "V4",
+          "from": 8.058,
+          "to": 8.444,
+          "mv": [-0.52, 1.13]
+        }
+      ]
+    }
+  ]
+}
