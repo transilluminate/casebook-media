@@ -104,6 +104,13 @@ html:has(.page--editor), body:has(.page--editor) { overscroll-behavior-x: none; 
 .card__picture > svg { width: 100%; height: 11rem; }
 .card__picture img { width: 100%; height: 11rem; object-fit: contain; }
 .card__frame { height: 11rem; max-width: 100%; }
+/* Each comes in quietly when it's ready. An icon stands in, but only for one that's slow. */
+.card__picture > * { grid-area: 1 / 1; }
+.card__late { animation: arrive var(--duration-slide) var(--ease); }
+.card__unseen { opacity: 0; }
+.card__picture .card__coming { width: 1.75rem; height: 1.75rem; place-self: center; color: var(--overlay-tap); opacity: 0.4; animation: arrive var(--duration-slide) 300ms backwards; }
+.card__picture--signal .card__coming { color: var(--ecg-grid-major); opacity: 1; }
+@keyframes arrive { from { opacity: 0; } }
 .card__words { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4) var(--space-4); }
 .card__title { line-height: 1.35; }
 .card__meta { font-size: var(--step--1); line-height: 1.4; color: var(--ink-muted); }
