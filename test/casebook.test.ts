@@ -32,7 +32,7 @@ const real = (id: string) => { const dir = path.resolve('items', id); return { d
 const read = (at: string, folder: string) => { const text = fs.readFileSync(path.join(at, folder, 'media.yaml'), 'utf8'); return { text, yaml: parse(text) }; };
 
 test('puts a picture there with its words, and again in the same place, keeping what a case asks about it', () => {
-  const { dir, item } = real('ct-subdural'), at = casebook({ ...READS, 'media/ecg/ct-subdural/media.yaml': 'sha256: zzz' }), first = putIn(at, item, dir, { drawing });
+  const { dir, item } = real('ct-subdural'); item.checked = null; const at = casebook({ ...READS, 'media/ecg/ct-subdural/media.yaml': 'sha256: zzz' }), first = putIn(at, item, dir, { drawing });
   assert.deepEqual(first, { id: 'ct-subdural-2', folder: 'content/media/images/ct-subdural-2', cases: [], is: 'same' }); const { text, yaml } = read(at, first.folder);
   assert.match(text, /^# UNREVIEWED DRAFT: not checked by a clinician. Not for clinical use.\n# From Casebook Media/); assert.equal(yaml.item, item.id); assert.equal(yaml.version, versionOf(item)); assert.equal(yaml.source.rid, 180386); assert.equal(yaml.source.says, undefined); assert.equal(yaml.sha256, item.media.sha256);
   assert.ok(yaml.layers.flatMap((l: any) => l.marks).every((m: any) => Object.keys(m).every((k) => ['id', 'label', 'describe'].includes(k)))); assert.deepEqual(fs.readdirSync(path.join(at, first.folder)).sort(), ['drawn.json', 'image.png', 'media.yaml']);

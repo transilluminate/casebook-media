@@ -12,6 +12,8 @@ const point = async (page: Page, x: number, y: number) => { const r = (await pag
 const add = (page: Page, name: string) => panel(page).getByRole('button', { name: new RegExp(`^Add ${name} \\d\\d%$`) });
 
 test('it asks before downloading, and is only for pictures', async ({ page }) => {
+  // As if nothing had been found on it before.
+  await page.route('**/xray-hand/detected.json*', (r) => r.fulfill({ status: 404 }));
   const asked: string[] = []; await page.route('**/__trace/xray', (r) => { asked.push(r.request().method()); return r.fulfill({ json: { ready: false, getting: false, got: 0, total: 203e6, error: '' } }); });
   await open(page, 'xray-hand'); await expect(status(page)).toContainText('Plain X-rays only'); await expect(page.getByRole('button', { name: 'Download (203 MB)' })).toBeVisible(); expect(asked).toEqual(['GET']); await wcag(page);
   await page.goto('/#aaa'); await expect(page.locator('.stage__marks')).toBeVisible(); await expect(tool(page)).toHaveCount(0);
