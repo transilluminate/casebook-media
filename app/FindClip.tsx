@@ -1,7 +1,7 @@
 /** Finds an ultrasound clip in The POCUS Atlas: by part of the body and words, each playing as it will be marked up. */
 import { ArrowLeft, ArrowRight, Pause, PenLine, Play } from 'lucide-preact';
 import { GifReader } from 'omggif';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { decode } from '../draw/gif.js';
 import type { Item } from '../format/schema.ts';
 import type { Answer } from '../from/atlas.ts';
@@ -63,7 +63,8 @@ function Player({ id, name }: { id: string; name: string }) {
   const [clip, setClip] = useState<ReturnType<typeof decode> | null>(null), [wrong, setWrong] = useState(''), [playing, setPlaying] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches), canvas = useRef<HTMLCanvasElement>(null), f = useRef(0);
   // Not till someone's stopped on it, so going quickly down the list doesn't fetch them all.
   useEffect(() => { let off = false; const t = setTimeout(() => clipBytes(id).then((b) => { if (!off) setClip(decode(GifReader, b)); }).catch((e: Error) => !off && setWrong(`${e.message}.`)), 250); return () => { off = true; clearTimeout(t); }; }, []);
-  useEffect(() => {
+  // Stopped as it's told to: later, and one more frame could slip in after Pause.
+  useLayoutEffect(() => {
     if (!clip) return; const g = canvas.current!.getContext('2d')!, draw = () => g.putImageData(new ImageData(clip.frames[f.current]! as Uint8ClampedArray<ArrayBuffer>, clip.w, clip.h), 0, 0); draw(); if (!playing) return;
     let at = performance.now(), id = requestAnimationFrame(function next(now) { if (now - at >= 1000 / clip.fps) { at = now; f.current = (f.current + 1) % clip.frames.length; draw(); } id = requestAnimationFrame(next); }); return () => cancelAnimationFrame(id);
   }, [clip, playing]);
