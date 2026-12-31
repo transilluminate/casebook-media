@@ -185,15 +185,9 @@ importers:
 
   .:
     dependencies:
-      '@fontsource/atkinson-hyperlegible-mono':
-        specifier: 5.3.1
-        version: 5.3.1
-      '@fontsource/atkinson-hyperlegible-next':
-        specifier: 5.3.1
-        version: 5.3.1
-      '@fontsource/source-serif-4':
-        specifier: 5.3.2
-        version: 5.3.2
+      casebook-core:
+        specifier: github:transilluminate/casebook-core#v0.1.0
+        version: git+https://github.com/transilluminate/casebook-core.git#90385d4dcc9ed7c6b92f2a63b21ace9026946f54(lucide-preact@1.90.0(preact@11.3.0))(preact@11.3.0)
       lucide-preact:
         specifier: 1.90.0
         version: 1.90.0(preact@11.3.0)
@@ -394,6 +388,14 @@ packages:
   axe-core@4.14.1:
     resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
     engines: {node: '>=4'}
+
+  casebook-core@git+https://github.com/transilluminate/casebook-core.git#90385d4dcc9ed7c6b92f2a63b21ace9026946f54:
+    resolution: {commit: 90385d4dcc9ed7c6b92f2a63b21ace9026946f54, repo: https://github.com/transilluminate/casebook-core.git, type: git}
+    version: 0.1.0
+    engines: {node: '>=26'}
+    peerDependencies:
+      lucide-preact: ^1.90.0
+      preact: ^11.3.0
 
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
@@ -735,6 +737,14 @@ snapshots:
       undici-types: 8.9.0
 
   axe-core@4.14.1: {}
+
+  casebook-core@git+https://github.com/transilluminate/casebook-core.git#90385d4dcc9ed7c6b92f2a63b21ace9026946f54(lucide-preact@1.90.0(preact@11.3.0))(preact@11.3.0):
+    dependencies:
+      '@fontsource/atkinson-hyperlegible-mono': 5.3.1
+      '@fontsource/atkinson-hyperlegible-next': 5.3.1
+      '@fontsource/source-serif-4': 5.3.2
+      lucide-preact: 1.90.0(preact@11.3.0)
+      preact: 11.3.0
 
   detect-libc@2.1.2: {}
 

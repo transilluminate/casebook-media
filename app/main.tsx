@@ -1,11 +1,12 @@
 import { render } from 'preact';
-import '../design/fonts.css';
-import '../design/tokens.css';
+import 'casebook-core/fonts.css';
+import 'casebook-core/tokens.css';
+import 'casebook-core/core.css';
 import './styles.css';
 import { App } from './App.tsx';
 import { drivable } from './drive.ts';
-import { applySettings } from './settings.ts';
+import { settings } from './settings.ts';
 
-applySettings();
+settings.apply();
 render(<App />, document.getElementById('app')!);
 drivable();

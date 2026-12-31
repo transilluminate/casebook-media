@@ -3,7 +3,7 @@ import { Activity, ArrowDown, ChevronRight, Circle, CircleDashed, Eye, EyeOff, F
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Combined, Node, Shape } from '../format/schema.ts';
 import { all, isCombined, isGroup, kids, labelled, topmost, type Drawn } from '../format/tree.ts';
-import { askedAt } from './Menu.tsx';
+import { askedAt } from 'casebook-core';
 import { nameOf, percent, type Found, type Line } from '../draw/anatomy.ts';
 
 const ICONS = { box: Square, area: Lasso, line: Spline, ellipse: Circle, point: MapPin, text: Type, arrow: ArrowDown, beats: Activity };

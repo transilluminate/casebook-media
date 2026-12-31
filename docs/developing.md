@@ -34,8 +34,9 @@ Allowed: CC0, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA and ODC-By. Not NoDerivativ
 | `to/` | One file per place items go |
 | `draw/` | Turns items into SVG strings. Works without a browser |
 | `app/` | The editor |
-| `design/` | Casebook's colours and type |
 | `items/` | The library. Yours, and saved as you work |
 | `docs/` | The guides, and the README's pictures |
+
+Colours, type and the shared controls come from [casebook-core](https://github.com/transilluminate/casebook-core), pinned in `package.json`. `app/styles.css` has only what's particular to this app.
 
 To add a source, write a file in `from/` that returns an item. To add a destination, write one in `to/` that reads one.

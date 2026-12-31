@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { FONT_NAME, LEAD, roomFor } from '../draw/svg.ts';
 import { TIP, TURN, type Grip, type Pt, type Surface, type ToolId } from '../draw/surface.ts';
 import { Spinner } from './Busy.tsx';
-import { askedAt } from './Menu.tsx';
+import { askedAt } from 'casebook-core';
 import { morph } from './morph.ts';
 
 type Ids = ReadonlySet<string>;

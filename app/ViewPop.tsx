@@ -1,6 +1,6 @@
 /** How it's looked at: how big, and for a clip, a few other ways. A trackpad or a wheel does the first without it. */
+import { Pop } from 'casebook-core';
 import { ChevronDown, Minus, Plus } from 'lucide-preact';
-import { Pop } from './Pop.tsx';
 import { CLOSEST, FURTHEST } from './Stage.tsx';
 import { VIEWS, type View } from './clip.ts';
 

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { itemSchema, problemsIn, type ImageItem, type Item, type Node, type Op, type Shape, type Signal } from '../format/schema.ts';
 import { all, combine, copy, paste, does, drawn, edit, find, freshId, group, isCombined, isGroup, labelled, move, parentOf, pathTo, place, put, remove, separate, settle, shapesIn, shift, solid, tidy as tidied, ungroup, wholeOf, type Drawn } from '../format/tree.ts';
 import { Details } from './Details.tsx';
-import { Menu, type Section } from './Menu.tsx';
+import { Menu, Segmented, type Section } from 'casebook-core';
 import { Tree } from './Tree.tsx';
 import { drawPaper, layoutsOf, pageOf, signalSurface } from '../draw/signal.ts';
 import { contentOf } from '../draw/film.ts';
@@ -18,7 +18,6 @@ import type { Plays, Pt, Surface, ToolId } from '../draw/surface.ts';
 import { ON_PAPER, ON_SCAN, colourOf } from '../draw/svg.ts';
 import { Bar } from './App.tsx';
 import { Spinner, useLinger } from './Busy.tsx';
-import { Segmented } from './Segmented.tsx';
 import { ViewPop } from './ViewPop.tsx';
 import { Clip, type Span, type View } from './clip.ts';
 import { Anatomy } from './Anatomy.tsx';
@@ -29,7 +28,7 @@ import { colourAt, colourRound, painted } from './redact.ts';
 import { About } from './About.tsx';
 import { bake } from './bake.ts';
 import { useNoSwipe } from './swipe.ts';
-import { getSettings, motionReduced, useSettings } from './settings.ts';
+import { motionReduced, settings as reader } from './settings.ts';
 import { CLOSEST, FURTHEST, Stage, type Swap } from './Stage.tsx';
 import { Timeline } from './Timeline.tsx';
 import { Trim } from './Trim.tsx';
@@ -95,7 +94,7 @@ export const drafts = new Map<string, Item>();
 export function Editor({ start, onSaved }: { start: Item; onSaved: (i: Item) => void }) {
   const [item, setItem] = useState(drafts.get(start.id) ?? start), [saved, setSaved] = useState(start), [past, setPast] = useState<{ item: Item; key: string }[]>([]), [future, setFuture] = useState<Item[]>([]);
   const [tool, setTool] = useState<ToolId>('select'), [chosen, setChosen] = useState<string[]>([]), [grip, setGrip] = useState<string | null>(null), [lit, setLit] = useState<string | null>(null), [folds, setFolds] = useState<Record<string, boolean>>({});
-  const [message, setMessage] = useState(''), [zoom, setZoom] = useState(1), [layout, setLayout] = useState(0), [hidden, setHidden] = useState(false), settings = useSettings();
+  const [message, setMessage] = useState(''), [zoom, setZoom] = useState(1), [layout, setLayout] = useState(0), [hidden, setHidden] = useState(false), settings = reader.use();
   const [signal, setSignal] = useState<Signal | null>(null), [clip, setClip] = useState<Clip | null>(null), [error, setError] = useState('');
   const [wanted, setFrame] = useState(0), [playing, setPlaying] = useState(false), [view, setView] = useState<View>('clip'), [gain, setGain] = useState(0), [mix, setMix] = useState(0), [, redraw] = useState(0);
   const [offer, setOffer] = useState<Offer | null>(null), [tries, setTries] = useState<Tries | null>(null), asked = useRef(0), blocks = useRef(false), [model, setModel] = useState(tracer.tracing.now), [xray, setXray] = useState(tracer.naming.now), [region, setRegion] = useState(''), [usually, setUsually] = useState(FIRST);
@@ -450,7 +449,7 @@ export function Editor({ start, onSaved }: { start: Item; onSaved: (i: Item) => 
     if (k === 'enter' && one && !crop && t.closest('.stage__sheet')) { e.preventDefault(); document.getElementById('mark-label')?.focus(); return; }
     if (k === ' ' && clip && (t.closest('.stage__sheet, [role=slider]') || t === document.body)) { e.preventDefault(); setPlaying(!playing); return; }
     if ((crop || cut) && k === 'enter' && t.closest('.stage__sheet, [role=slider]')) { e.preventDefault(); if (cut) doneTrim(); else doneCrop(); return; }
-    if (!getSettings().shortcuts) return;
+    if (!reader.get().shortcuts) return;
     if (clip && (k === ',' || k === '.')) return stepFrame(k === ',' ? -1 : 1);
     if (k === '+' || k === '=' || k === '-' || k === '0') return setZoom(k === '0' ? 1 : closer(k !== '-'));
     const pressed = tools.find((x) => TOOLS[x].key.toLowerCase() === k); if (pressed) pick(pressed);

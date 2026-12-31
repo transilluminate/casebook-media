@@ -1,5 +1,5 @@
 /** Everything here, by what it is and what its licence allows. */
-import { Segmented } from './Segmented.tsx';
+import { Dialog, Segmented } from 'casebook-core';
 import { GifReader } from 'omggif';
 import { decode } from '../draw/gif.js';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
@@ -8,7 +8,6 @@ import type { Item, Signal } from '../format/schema.ts';
 import { all, labelsOf } from '../format/tree.ts';
 import { drawSignal, layoutsOf } from '../draw/signal.ts';
 import { Trash2 } from 'lucide-preact';
-import { Dialog } from './Dialog.tsx';
 import type { Place } from '../to/casebook.ts';
 import { DEMO, casebookPlaces, deleteItem, fileUrl, loadBytes, loadSignal, pictureUrl } from './data.ts';
 import { drafts } from './Editor.tsx';

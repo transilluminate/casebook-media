@@ -1,4 +1,5 @@
 /** The library, or the one item the address names (#ecg-af-fast). */
+import { Dialog, SettingsFields } from 'casebook-core';
 import { Activity, Film, ImagePlus, Images, Settings as Cog } from 'lucide-preact';
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
@@ -6,13 +7,12 @@ import type { Item } from '../format/schema.ts';
 import { DEMO, listItems } from './data.ts';
 import { hands } from './drive.ts';
 import { Add } from './Add.tsx';
-import { Dialog } from './Dialog.tsx';
 import { FindClip } from './FindClip.tsx';
 import { FindEcg } from './FindEcg.tsx';
 import { Editor } from './Editor.tsx';
 import { Library } from './Library.tsx';
 import { Logo } from './Logo.tsx';
-import { SettingsPanel } from './SettingsPanel.tsx';
+import { settings } from './settings.ts';
 
 export function App() {
   const [items, setItems] = useState<Item[] | null>(null), [error, setError] = useState(''), [at, setAt] = useState(location.hash.slice(1));
@@ -41,14 +41,14 @@ export function App() {
 const PAGES: [string, string, typeof Images][] = [['', 'Library', Images], ['ecg', 'Find an ECG', Activity], ['clip', 'Find a clip', Film], ['add', 'Add a picture', ImagePlus]];
 /** The top of every page, the same height on each: the way home, then the other pages, or inside an item its tools; and the reader's settings. */
 export function Bar({ at, inside, children }: { at?: string; inside?: boolean; children?: ComponentChildren }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false), { shortcuts } = settings.use();
   return (
     <header class="bar">
       <a class="wordmark" href="#" {...(!inside && { 'aria-label': 'Casebook Media: the library' })} title={inside ? 'Back to the library' : undefined}><Logo size={28} /><span>{inside ? 'Library' : 'Casebook Media'}</span></a>
       {!inside && !DEMO && <nav class="bar__pages" aria-label="Pages">{PAGES.map(([to, name, Icon]) => <a key={to} href={`#${to}`} aria-current={(PAGES.some(([p]) => p === at) ? at : '') === to ? 'page' : undefined}><Icon size={18} aria-hidden="true" /><span>{name}</span></a>)}</nav>}
       {children}
       <button type="button" class="icon-button bar__settings" aria-label="Settings" title="Settings" onClick={() => setOpen(true)}><Cog size={20} aria-hidden="true" /></button>
-      <Dialog open={open} onClose={() => setOpen(false)} title="Settings"><SettingsPanel /></Dialog>
+      <Dialog open={open} onClose={() => setOpen(false)} title="Settings"><SettingsFields settings={settings}><label class="option"><input type="checkbox" checked={shortcuts} onChange={(e) => settings.update({ shortcuts: e.currentTarget.checked })} />Single-key shortcuts</label></SettingsFields></Dialog>
     </header>
   );
 }
