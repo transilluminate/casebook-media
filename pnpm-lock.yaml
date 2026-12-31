@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       casebook-core:
-        specifier: github:transilluminate/casebook-core#v0.2.0
-        version: git+https://github.com/transilluminate/casebook-core.git#001e79254e779eb76892f2d61c1ba2b4686dae0f(lucide-preact@1.90.0(preact@11.3.0))(preact@11.3.0)
+        specifier: github:transilluminate/casebook-core#v0.2.1
+        version: https://codeload.github.com/transilluminate/casebook-core/tar.gz/1e294087b00c39d3856ad7858c5766cb243f3734(lucide-preact@1.90.0(preact@11.3.0))(preact@11.3.0)
       lucide-preact:
         specifier: 1.90.0
         version: 1.90.0(preact@11.3.0)
@@ -389,9 +389,9 @@ packages:
     resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
     engines: {node: '>=4'}
 
-  casebook-core@git+https://github.com/transilluminate/casebook-core.git#001e79254e779eb76892f2d61c1ba2b4686dae0f:
-    resolution: {commit: 001e79254e779eb76892f2d61c1ba2b4686dae0f, repo: https://github.com/transilluminate/casebook-core.git, type: git}
-    version: 0.2.0
+  casebook-core@https://codeload.github.com/transilluminate/casebook-core/tar.gz/1e294087b00c39d3856ad7858c5766cb243f3734:
+    resolution: {gitHosted: true, integrity: sha512-AzqD9PxASLEAjyuI0o4eVwtVkJjm+8dWh++zvBmyIf/bhgn5TmfCjknufLkyYvOCj7vqZ1FSdxP6LzPhzDULjg==, tarball: https://codeload.github.com/transilluminate/casebook-core/tar.gz/1e294087b00c39d3856ad7858c5766cb243f3734}
+    version: 0.2.1
     engines: {node: '>=26'}
     peerDependencies:
       lucide-preact: ^1.90.0
@@ -738,7 +738,7 @@ snapshots:
 
   axe-core@4.14.1: {}
 
-  casebook-core@git+https://github.com/transilluminate/casebook-core.git#001e79254e779eb76892f2d61c1ba2b4686dae0f(lucide-preact@1.90.0(preact@11.3.0))(preact@11.3.0):
+  casebook-core@https://codeload.github.com/transilluminate/casebook-core/tar.gz/1e294087b00c39d3856ad7858c5766cb243f3734(lucide-preact@1.90.0(preact@11.3.0))(preact@11.3.0):
     dependencies:
       '@fontsource/atkinson-hyperlegible-mono': 5.3.1
       '@fontsource/atkinson-hyperlegible-next': 5.3.1

@@ -83,7 +83,7 @@ html:has(.page--editor), body:has(.page--editor) { overscroll-behavior-x: none; 
 }
 
 /* ── The library ────────────────────────────────────────────────────────── */
-.page__main > h1 + * { margin-top: 0; }
+.page__main > h1 + *, .page__main > div > h1 + * { margin-top: 0; }
 .filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-4) var(--space-6); margin-top: var(--space-5); padding-bottom: var(--space-4); border-bottom: 1px solid var(--rule); }
 .filters__search { flex: 0 1 22rem; }
 .filters .option { min-height: var(--control-height); }

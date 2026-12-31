@@ -35,8 +35,9 @@ export function Library({ items, onDeleted }: { items: Item[]; onDeleted: (id: s
       </form>
       <p class="found" ref={count} tabIndex={-1} aria-live="polite">{gone && `Deleted “${gone}”. `}{plural(shown.length, 'item')}</p>
       <ul class="cards">
-        {shown.map((i) => { const m = labelsOf(i), there = places?.[i.id]; return (
-          <li key={i.id}><a class="card" href={`#${i.id}`}>
+        {/* Those that don't match are only hidden: drawing their pictures again would hold the page up. */}
+        {items.map((i) => { const m = labelsOf(i), there = places?.[i.id]; return (
+          <li key={i.id} hidden={!shown.includes(i)}><a class="card" href={`#${i.id}`}>
             <span class={`card__picture card__picture--${i.kind}${i.kind === 'signal' && i.media.leads.length === 12 ? ' card__picture--twelve' : ''}`}><Thumb item={i} /></span>
             <span class="card__words">
               <strong class="card__title">{i.title}</strong>
