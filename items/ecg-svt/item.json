@@ -24,7 +24,10 @@
       "text": " (Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T), PhysioNet"
     }
   ],
-  "checked": null,
+  "checked": {
+    "by": "AR",
+    "on": "2026-12-31"
+  },
   "kind": "signal",
   "media": {
     "file": "signal.json",

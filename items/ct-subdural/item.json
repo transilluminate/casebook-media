@@ -27,7 +27,10 @@
       "url": "https://radiopaedia.org/cases/180386?lang=gb"
     }
   ],
-  "checked": null,
+  "checked": {
+    "by": "AR",
+    "on": "2026-12-31"
+  },
   "kind": "image",
   "media": {
     "file": "image.png",
