@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "ecg-af-fast",
+  "title": "An ECG, rate about 105",
+  "alt": "An ECG with a rate of about 105 a minute.",
+  "source": {
+    "site": "ptb-xl",
+    "ref": "14343",
+    "url": "https://physionet.org/content/ptb-xl/1.0.3/",
+    "author": "Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T",
+    "saved": "2026-12-21",
+    "says": "PTB-XL says: NDT (non-diagnostic T abnormalities, 100% likely); AFIB (atrial fibrillation). Its report, as written: atrial fibrillation. borderline left axis deviation. no definite pathology."
+  },
+  "licence": "CC BY 4.0",
+  "credit": [
+    {
+      "text": "ECG 14343 from "
+    },
+    {
+      "text": "PTB-XL",
+      "url": "https://physionet.org/content/ptb-xl/1.0.3/"
+    },
+    {
+      "text": " (Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T), PhysioNet"
+    }
+  ],
+  "checked": null,
+  "kind": "signal",
+  "media": {
+    "file": "signal.json",
+    "sha256": "97ea9434652b9e4365c5360c51e51e11142c6cc8416b80b123be87ec599a9d98",
+    "rate": 250,
+    "seconds": 10,
+    "leads": [
+      "I",
+      "II",
+      "III",
+      "aVR",
+      "aVL",
+      "aVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ]
+  },
+  "marks": [
+    {
+      "id": "irregular",
+      "label": "Irregularly irregular",
+      "describe": "An arrow over each beat, and the time between each pair in milliseconds underneath. The gaps change from beat to beat and follow no pattern, here anywhere from about 390 to 700 ms.",
+      "shape": "group",
+      "children": [
+        {
+          "id": "beats-2",
+          "shape": "beats",
+          "lead": "II",
+          "from": 0,
+          "to": 10,
+          "gaps": true
+        },
+        {
+          "id": "beats",
+          "shape": "beats",
+          "lead": "V1",
+          "from": 5,
+          "to": 7.5,
+          "times": [5.398, 5.971, 6.468, 7.156]
+        }
+      ]
+    },
+    {
+      "id": "no-p-waves",
+      "label": "No P waves",
+      "describe": "Before each beat there is no P wave, just a low, uneven wobble along the baseline.",
+      "shape": "box",
+      "lead": "II",
+      "from": 3.296,
+      "to": 3.9,
+      "mv": [-0.33, 0.27]
+    }
+  ]
+}

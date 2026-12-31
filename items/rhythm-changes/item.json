@@ -1,0 +1,49 @@
+{
+  "format": 2,
+  "id": "rhythm-changes",
+  "title": "A rhythm strip that changes",
+  "alt": "Twelve seconds of a heart rhythm in one lead: narrow, regular beats, then a fast, uneven wave",
+  "source": {
+    "site": "physionet",
+    "ref": "cudb/cu01 208-220",
+    "url": "https://physionet.org/content/cudb/1.0.0/",
+    "author": "Nolle FM, Badura FK, Catlett JM, Bowser RW, Sketch MH",
+    "saved": "2026-12-29",
+    "says": "Its notes: (VF at 6.16 s, [ at 6.18 s"
+  },
+  "licence": "ODC-By 1.0",
+  "credit": [
+    {
+      "text": "Recording cu01 from the "
+    },
+    {
+      "text": "CU Ventricular Tachyarrhythmia Database",
+      "url": "https://physionet.org/content/cudb/1.0.0/"
+    },
+    {
+      "text": " (Nolle FM, Badura FK, Catlett JM, Bowser RW, Sketch MH), PhysioNet"
+    }
+  ],
+  "checked": null,
+  "kind": "signal",
+  "media": {
+    "file": "signal.json",
+    "sha256": "21e306caef529dd3dd9e1fcdde56ec55ba986bc2fc1f95075aed72cba290f31e",
+    "rate": 250,
+    "seconds": 12,
+    "leads": [
+      "ECG"
+    ]
+  },
+  "marks": [
+    {
+      "id": "vf",
+      "label": "Ventricular fibrillation",
+      "describe": "No P waves, QRS complexes or T waves any more, just a fast wave that never repeats itself.",
+      "shape": "box",
+      "lead": "ECG",
+      "from": 6.18,
+      "to": 12
+    }
+  ]
+}

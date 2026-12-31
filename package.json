@@ -1,0 +1,40 @@
+{
+  "name": "casebook-media",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "start": "vite",
+    "check": "node format/check.ts",
+    "convert": "node format/convert.ts",
+    "bring": "node from/bring.ts",
+    "give": "node to/give.ts",
+    "schema": "node format/json-schema.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "demo": "vite build --mode demo",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible-mono": "5.3.1",
+    "@fontsource/atkinson-hyperlegible-next": "5.3.1",
+    "@fontsource/source-serif-4": "5.3.2",
+    "lucide-preact": "1.90.0",
+    "omggif": "1.0.10",
+    "onnxruntime-web": "1.31.1",
+    "polygon-clipping": "0.15.7",
+    "preact": "11.3.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "typescript": "~6.0.3",
+    "vite": "8.4.2"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "format": 2,
+  "id": "aaa",
+  "title": "Abdominal aorta, across the body",
+  "alt": "Moving ultrasound of the abdomen, across the body",
+  "source": {
+    "site": "pocus-atlas",
+    "url": "https://www.thepocusatlas.com/aorta/abdominal-aortic-aneurysm-presented-as-cough",
+    "author": "Robert Jones DO",
+    "saved": "2026-12-29"
+  },
+  "licence": "CC BY-NC 4.0",
+  "credit": [
+    {
+      "text": "Clip",
+      "url": "https://www.thepocusatlas.com/aorta/abdominal-aortic-aneurysm-presented-as-cough"
+    },
+    {
+      "text": " by Robert Jones DO, "
+    },
+    {
+      "text": "The POCUS Atlas",
+      "url": "https://www.thepocusatlas.com/"
+    }
+  ],
+  "checked": null,
+  "kind": "clip",
+  "media": {
+    "file": "source.gif",
+    "sha256": "97d812127fef5f21e3ef6f3d3059fb216c2ef18aee5da626e16b033e2ce71294",
+    "width": 600,
+    "height": 450,
+    "frames": 40,
+    "fps": 10
+  },
+  "view": {
+    "crop": [0.1, 0.0889, 0.9, 0.9111],
+    "covers": [
+      [0, 0, 0.2167, 0.4444],
+      [0.4233, 0, 0.0367, 0.16],
+      [0.6333, 0, 0.32, 0.1467],
+      [0.1667, 0.7511, 0.1367, 0.1378]
+    ],
+    "cm": 0.0382
+  },
+  "derived": {
+    "sheet": {
+      "file": "frames.webp",
+      "w": 540,
+      "h": 410,
+      "cols": 8
+    },
+    "tracks": "tracks.json"
+  },
+  "marks": [
+    {
+      "id": "anatomy",
+      "label": "Anatomy",
+      "shape": "group",
+      "children": [
+        {
+          "id": "spine",
+          "label": "Spine",
+          "describe": "The front of a vertebra, with its shadow behind it.",
+          "tissue": "bone",
+          "shape": "outline",
+          "closed": true,
+          "moves": "still",
+          "keys": {
+            "0": [
+              [0.405, 0.8356],
+              [0.4081, 0.796],
+              [0.4112, 0.7565],
+              [0.4269, 0.7234],
+              [0.4538, 0.7098],
+              [0.4831, 0.7106],
+              [0.5115, 0.7195],
+              [0.5332, 0.7467],
+              [0.5399, 0.7842],
+              [0.5438, 0.8236],
+              [0.5242, 0.8356],
+              [0.4944, 0.8356],
+              [0.4646, 0.8356],
+              [0.4348, 0.8356]
+            ]
+          }
+        },
+        {
+          "id": "aneurysm",
+          "label": "Clot inside the aneurysm",
+          "describe": "The whole aneurysm, clot and all: about 10 cm across. The sides are lost to shadow, so they are worked out.",
+          "tissue": "clot",
+          "shape": "outline",
+          "closed": true,
+          "moves": "whole",
+          "keys": {
+            "36": [
+              [0.3705, 0.4471],
+              [0.3823, 0.3571],
+              [0.4157, 0.2771],
+              [0.4698, 0.2211],
+              [0.5343, 0.1942],
+              [0.6003, 0.2009],
+              [0.661, 0.2316],
+              [0.7127, 0.2851],
+              [0.7458, 0.3609],
+              [0.7615, 0.4471],
+              [0.7538, 0.5376],
+              [0.7245, 0.6224],
+              [0.6712, 0.6858],
+              [0.601, 0.6989],
+              [0.536, 0.6878],
+              [0.4755, 0.6602],
+              [0.4243, 0.6076],
+              [0.3857, 0.5356]
+            ]
+          },
+          "hidden": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 17]
+        },
+        {
+          "id": "channel",
+          "label": "Flowing blood",
+          "describe": "The dark circle is only the channel where blood still flows.",
+          "tissue": "blood",
+          "shape": "outline",
+          "closed": true,
+          "moves": "bend",
+          "keys": {
+            "36": [
+              [0.4533, 0.3916],
+              [0.4605, 0.3569],
+              [0.4743, 0.3271],
+              [0.4948, 0.3062],
+              [0.5187, 0.2922],
+              [0.5448, 0.2933],
+              [0.5702, 0.3027],
+              [0.5937, 0.3222],
+              [0.612, 0.3524],
+              [0.6138, 0.3916],
+              [0.6062, 0.4276],
+              [0.5948, 0.462],
+              [0.574, 0.4891],
+              [0.5452, 0.4929],
+              [0.5198, 0.4818],
+              [0.4953, 0.4758],
+              [0.4682, 0.4629],
+              [0.4542, 0.4291]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

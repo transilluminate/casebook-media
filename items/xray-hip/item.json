@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "xray-hip",
+  "title": "X-ray of one hip, from the front",
+  "alt": "An X-ray of one hip from the front, with the upper thigh bone and part of the pelvis",
+  "source": {
+    "site": "wikimedia-commons",
+    "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_hip.jpg",
+    "author": "Mikael Häggström",
+    "saved": "2026-12-29"
+  },
+  "licence": "CC0 1.0",
+  "credit": [
+    {
+      "text": "Mikael Häggström, via "
+    },
+    {
+      "text": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_hip.jpg"
+    }
+  ],
+  "checked": null,
+  "kind": "image",
+  "media": {
+    "file": "image.jpg",
+    "sha256": "4283905182c719b28eb47c116254be0250db5a7304c2586266aee6c6754fea7c",
+    "width": 960,
+    "height": 814
+  },
+  "marks": []
+}

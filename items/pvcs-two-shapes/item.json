@@ -1,0 +1,121 @@
+{
+  "format": 2,
+  "id": "pvcs-two-shapes",
+  "title": "A rhythm strip, two leads",
+  "alt": "Ten seconds of a heart rhythm in two leads, with some beats wider than the others",
+  "source": {
+    "site": "physionet",
+    "ref": "mitdb/200 1131-1141",
+    "url": "https://physionet.org/content/mitdb/1.0.0/",
+    "author": "Moody GB, Mark RG",
+    "saved": "2026-12-29",
+    "says": "Its notes: V at 1.37 s, (VT at 2.57 s, V at 2.74 s, V at 3.24 s, V at 3.83 s, (B at 4.73 s, V at 5.55 s, V at 7.06 s, V at 8.38 s, V at 9.80 s"
+  },
+  "licence": "ODC-By 1.0",
+  "credit": [
+    {
+      "text": "Recording 200 from the "
+    },
+    {
+      "text": "MIT-BIH Arrhythmia Database",
+      "url": "https://physionet.org/content/mitdb/1.0.0/"
+    },
+    {
+      "text": " (Moody GB, Mark RG), PhysioNet"
+    }
+  ],
+  "checked": null,
+  "kind": "signal",
+  "media": {
+    "file": "signal.json",
+    "sha256": "f205cf0af82244d52ab257f27d468ef26f19b3d5e710213ace28db5f0cde444a",
+    "rate": 360,
+    "seconds": 10,
+    "leads": [
+      "MLII",
+      "V1"
+    ]
+  },
+  "marks": [
+    {
+      "id": "pvc-down",
+      "label": "PVC, first shape",
+      "describe": "Wide beats that point down, each with a T wave the other way up.",
+      "shape": "group",
+      "children": [
+        {
+          "id": "box",
+          "shape": "box",
+          "lead": "MLII",
+          "from": 1.27,
+          "to": 1.73,
+          "mv": [-2.2, 1]
+        },
+        {
+          "id": "box-2",
+          "shape": "box",
+          "lead": "MLII",
+          "from": 2.64,
+          "to": 3.1,
+          "mv": [-2.2, 1]
+        },
+        {
+          "id": "box-3",
+          "shape": "box",
+          "lead": "MLII",
+          "from": 5.45,
+          "to": 5.91,
+          "mv": [-2.2, 1]
+        },
+        {
+          "id": "box-4",
+          "shape": "box",
+          "lead": "MLII",
+          "from": 6.96,
+          "to": 7.42,
+          "mv": [-2.2, 1]
+        },
+        {
+          "id": "box-5",
+          "shape": "box",
+          "lead": "MLII",
+          "from": 8.28,
+          "to": 8.74,
+          "mv": [-2.2, 1]
+        },
+        {
+          "id": "box-6",
+          "shape": "box",
+          "lead": "MLII",
+          "from": 9.7,
+          "to": 10,
+          "mv": [-2.2, 1]
+        }
+      ]
+    },
+    {
+      "id": "pvc-up",
+      "label": "PVC, second shape",
+      "describe": "Wide again, but tall and pointing up: a different shape, so probably from a different place.",
+      "shape": "group",
+      "children": [
+        {
+          "id": "box-7",
+          "shape": "box",
+          "lead": "MLII",
+          "from": 3.12,
+          "to": 3.54,
+          "mv": [-1.1, 2.3]
+        },
+        {
+          "id": "box-8",
+          "shape": "box",
+          "lead": "MLII",
+          "from": 3.71,
+          "to": 4.13,
+          "mv": [-1.1, 2.3]
+        }
+      ]
+    }
+  ]
+}

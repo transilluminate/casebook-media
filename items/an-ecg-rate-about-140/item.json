@@ -1,0 +1,50 @@
+{
+  "format": 2,
+  "id": "an-ecg-rate-about-140",
+  "title": "An ECG, rate about 140",
+  "alt": "An ECG with a rate of about 140 a minute.",
+  "source": {
+    "site": "ptb-xl",
+    "ref": "6205",
+    "url": "https://physionet.org/content/ptb-xl/1.0.3/",
+    "author": "Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T",
+    "saved": "2026-12-30",
+    "says": "PTB-XL says: AFLT (atrial flutter, 100% likely). Its report, as written: av-tachykardie lagetyp normal periphere niederspannung subakuter inferiorer infarkt mÖglich"
+  },
+  "licence": "CC BY 4.0",
+  "credit": [
+    {
+      "text": "ECG 6205 from "
+    },
+    {
+      "text": "PTB-XL",
+      "url": "https://physionet.org/content/ptb-xl/1.0.3/"
+    },
+    {
+      "text": " (Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T), PhysioNet"
+    }
+  ],
+  "checked": null,
+  "kind": "signal",
+  "media": {
+    "file": "signal.json",
+    "sha256": "14506b608012ca58a1bf289f5ff1cf962bc24bd42e911ee5184a870a8c667267",
+    "rate": 250,
+    "seconds": 10,
+    "leads": [
+      "I",
+      "II",
+      "III",
+      "aVR",
+      "aVL",
+      "aVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ]
+  },
+  "marks": []
+}
