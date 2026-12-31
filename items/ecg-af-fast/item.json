@@ -50,7 +50,7 @@
     {
       "id": "irregular",
       "label": "Irregularly irregular",
-      "describe": "An arrow over each beat, and the time between each pair in milliseconds underneath. The gaps change from beat to beat and follow no pattern, here anywhere from about 390 to 700 ms.",
+      "describe": "An arrow at each beat, and the time between each pair in milliseconds underneath. The gaps change from beat to beat and follow no pattern, here anywhere from about 390 to 700 ms.",
       "shape": "group",
       "children": [
         {

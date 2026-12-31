@@ -55,7 +55,7 @@
         {
           "id": "regular",
           "label": "Regular",
-          "describe": "An arrow over each beat, with the time between each pair underneath. The gaps are all within a small square or so of each other, about 820 ms, so the rhythm is regular.",
+          "describe": "An arrow at each beat, with the time between each pair underneath. The gaps are all within a small square or so of each other, about 820 ms, so the rhythm is regular.",
           "shape": "beats",
           "lead": "II",
           "from": 0,

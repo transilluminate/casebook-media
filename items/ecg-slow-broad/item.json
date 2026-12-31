@@ -29,7 +29,10 @@
       "text": ". Clinical Practice and Cases in Emergency Medicine 2019. The Image, traced from the print"
     }
   ],
-  "checked": null,
+  "checked": {
+    "by": "AR",
+    "on": "2026-12-31"
+  },
   "kind": "signal",
   "media": {
     "file": "signal.json",
@@ -55,6 +58,7 @@
     {
       "id": "group-2",
       "label": "QRS complexes",
+      "describe": "QRS rate ~ 40, no relationship to P waves",
       "colour": "green",
       "shape": "group",
       "children": [
@@ -71,6 +75,7 @@
     {
       "id": "group",
       "label": "P waves",
+      "describe": "P wave rate ~ 165",
       "colour": "blue",
       "shape": "group",
       "children": [

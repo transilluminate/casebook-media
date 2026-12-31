@@ -55,7 +55,7 @@
         {
           "id": "fast-regular",
           "label": "Fast and regular",
-          "describe": "An arrow over each beat, with the time between each pair underneath. Every gap is the same, about 350 ms, so the rhythm is regular, at about 170 a minute.",
+          "describe": "An arrow at each beat, with the time between each pair underneath. Every gap is the same, about 350 ms, so the rhythm is regular, at about 170 a minute.",
           "shape": "beats",
           "lead": "II",
           "from": 0,
