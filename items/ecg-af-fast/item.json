@@ -77,9 +77,9 @@
       "describe": "Before each beat there is no P wave, just a low, uneven wobble along the baseline.",
       "shape": "box",
       "lead": "II",
-      "from": 3.296,
-      "to": 3.9,
-      "mv": [-0.33, 0.27]
+      "from": 3.58,
+      "to": 3.88,
+      "mv": [-0.3, 0.3]
     }
   ]
 }

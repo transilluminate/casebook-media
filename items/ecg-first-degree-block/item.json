@@ -1,0 +1,170 @@
+{
+  "format": 2,
+  "id": "ecg-first-degree-block",
+  "title": "A 12-lead ECG, rate about 70",
+  "alt": "A 12-lead ECG with a rate of about 70 a minute.",
+  "source": {
+    "site": "ptb-xl",
+    "ref": "9619",
+    "url": "https://physionet.org/content/ptb-xl/1.0.3/",
+    "author": "Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T",
+    "saved": "2026-12-21",
+    "says": "PTB-XL says: NORM (normal ECG, 50% likely); 1AVB (first degree AV block, 100% likely); SR (sinus rhythm). Its report, as written: sinusrhythmus a-v block i lagetyp normal st & t abnorm, wahrscheinlich    inferolaterale ischÄmie oder linksbelastung 4.46                          unbestÄtigter bericht"
+  },
+  "licence": "CC BY 4.0",
+  "credit": [
+    {
+      "text": "ECG 9619 from "
+    },
+    {
+      "text": "PTB-XL",
+      "url": "https://physionet.org/content/ptb-xl/1.0.3/"
+    },
+    {
+      "text": " (Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T), PhysioNet"
+    }
+  ],
+  "checked": null,
+  "kind": "signal",
+  "media": {
+    "file": "signal.json",
+    "sha256": "366a1e1e4be394eebee34715cb8ca89db9980b6e241620f4675891124923e83b",
+    "rate": 250,
+    "seconds": 10,
+    "leads": [
+      "I",
+      "II",
+      "III",
+      "aVR",
+      "aVL",
+      "aVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ]
+  },
+  "marks": [
+    {
+      "id": "rhythm",
+      "label": "Rhythm",
+      "shape": "group",
+      "children": [
+        {
+          "id": "regular",
+          "label": "Regular",
+          "describe": "An arrow over each beat, with the time between each pair underneath. The gaps are all within a small square or so of each other, about 820 ms, so the rhythm is regular.",
+          "shape": "beats",
+          "lead": "II",
+          "from": 0,
+          "to": 10,
+          "gaps": true
+        }
+      ]
+    },
+    {
+      "id": "pr",
+      "label": "PR interval",
+      "shape": "group",
+      "children": [
+        {
+          "id": "p-waves",
+          "label": "A P wave before every beat",
+          "describe": "Each beat starts with a P wave, after the T wave of the beat before.",
+          "shape": "group",
+          "children": [
+            {
+              "id": "arrow",
+              "shape": "arrow",
+              "lead": "II",
+              "at": 0.72,
+              "text": "P"
+            },
+            {
+              "id": "arrow-2",
+              "shape": "arrow",
+              "lead": "II",
+              "at": 1.54,
+              "text": "P"
+            },
+            {
+              "id": "arrow-3",
+              "shape": "arrow",
+              "lead": "II",
+              "at": 2.344,
+              "text": "P"
+            },
+            {
+              "id": "arrow-4",
+              "shape": "arrow",
+              "lead": "II",
+              "at": 3.16,
+              "text": "P"
+            },
+            {
+              "id": "arrow-5",
+              "shape": "arrow",
+              "lead": "II",
+              "at": 3.988,
+              "text": "P"
+            },
+            {
+              "id": "arrow-6",
+              "shape": "arrow",
+              "lead": "II",
+              "at": 4.824,
+              "text": "P"
+            },
+            {
+              "id": "arrow-7",
+              "shape": "arrow",
+              "lead": "II",
+              "at": 5.644,
+              "text": "P"
+            },
+            {
+              "id": "arrow-8",
+              "shape": "arrow",
+              "lead": "II",
+              "at": 6.468,
+              "text": "P"
+            },
+            {
+              "id": "arrow-9",
+              "shape": "arrow",
+              "lead": "II",
+              "at": 7.276,
+              "text": "P"
+            },
+            {
+              "id": "arrow-10",
+              "shape": "arrow",
+              "lead": "II",
+              "at": 8.064,
+              "text": "P"
+            },
+            {
+              "id": "arrow-11",
+              "shape": "arrow",
+              "lead": "II",
+              "at": 8.856,
+              "text": "P"
+            }
+          ]
+        },
+        {
+          "id": "long-pr",
+          "label": "A long PR interval",
+          "describe": "From the start of the P wave to the start of the QRS is about eight small squares, over 300 ms. Up to five (200 ms) is normal.",
+          "shape": "box",
+          "lead": "II",
+          "from": 1.49,
+          "to": 1.82,
+          "mv": [-0.15, 0.25]
+        }
+      ]
+    }
+  ]
+}

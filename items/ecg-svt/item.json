@@ -1,0 +1,68 @@
+{
+  "format": 2,
+  "id": "ecg-svt",
+  "title": "A 12-lead ECG, rate about 170",
+  "alt": "An ECG with a fast, regular rate of about 170 a minute. The QRS complexes are narrow.",
+  "source": {
+    "site": "ptb-xl",
+    "ref": "3476",
+    "url": "https://physionet.org/content/ptb-xl/1.0.3/",
+    "author": "Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T",
+    "saved": "2026-12-21",
+    "says": "PTB-XL says: PSVT (paroxysmal supraventricular tachycardia, 100% likely); NST_ (non-specific ST changes); SVTAC (supraventricular tachycardia). Its report, as written: a rapid, regular supraventricular tachycardia is present. non-specific st-t wave changes."
+  },
+  "licence": "CC BY 4.0",
+  "credit": [
+    {
+      "text": "ECG 3476 from "
+    },
+    {
+      "text": "PTB-XL",
+      "url": "https://physionet.org/content/ptb-xl/1.0.3/"
+    },
+    {
+      "text": " (Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T), PhysioNet"
+    }
+  ],
+  "checked": null,
+  "kind": "signal",
+  "media": {
+    "file": "signal.json",
+    "sha256": "a88405d0e9b61232fad21244af165fe0983ac908861bb2c543888116b270bb83",
+    "rate": 250,
+    "seconds": 10,
+    "leads": [
+      "I",
+      "II",
+      "III",
+      "aVR",
+      "aVL",
+      "aVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ]
+  },
+  "marks": [
+    {
+      "id": "rhythm",
+      "label": "Rhythm",
+      "shape": "group",
+      "children": [
+        {
+          "id": "fast-regular",
+          "label": "Fast and regular",
+          "describe": "An arrow over each beat, with the time between each pair underneath. Every gap is the same, about 350 ms, so the rhythm is regular, at about 170 a minute.",
+          "shape": "beats",
+          "lead": "II",
+          "from": 0,
+          "to": 10,
+          "gaps": true
+        }
+      ]
+    }
+  ]
+}
