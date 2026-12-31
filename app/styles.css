@@ -243,6 +243,9 @@ kbd { padding: 0 0.35em; font-family: var(--font-data); font-size: 0.9em; border
 .stage[data-tool='text'] .stage__marks, .stage[data-tool='text'] .stage__marks [data-id] { cursor: text; }
 .stage__marks [data-id] { cursor: pointer; }
 .stage__marks .chosen { cursor: move; touch-action: none; }
+/* A drawing tool says it'll draw wherever it will: over anything there, bar what it takes hold of instead. */
+.stage:not([data-tool='select'], [data-tool='anatomy'], [data-tool='text']) .stage__marks [data-id]:not(.chosen), .stage[data-pen]:not([data-tool='anatomy'], [data-tool='text']) .stage__marks [data-id].chosen { cursor: crosshair; }
+.stage[data-tool='arrow']:not([data-pen]) .stage__marks [data-arrow][data-id] { cursor: move; }
 .stage__marks .grip { cursor: grab; touch-action: none; }
 .stage[data-hand] .stage__marks, .stage[data-hand] .stage__marks * { cursor: grab !important; }
 .stage-frame > .float { transition: opacity var(--duration); }
@@ -366,7 +369,6 @@ button.row__fold { cursor: pointer; }
 .row__n, .row__icon { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; }
 .row__n { border-radius: 50%; font-size: var(--step--1); font-weight: 700; line-height: 1; }
 .row__icon { color: var(--ink-muted); }
-.row__edge { flex: none; width: 1.9rem; height: 1.05rem; background: var(--ecg-paper); border-radius: var(--radius); }
 .row__all { min-height: 0; }
 /* Hide and lock: there when the line's pointed at or chosen, and as long as they're on. */
 .row__do { position: absolute; inset-block: 0; right: 0; flex: none; display: grid; place-items: center; width: 1.5rem; padding: 0; color: var(--ink-muted); background: none; border: 0; border-radius: 0; cursor: pointer; opacity: 0; }

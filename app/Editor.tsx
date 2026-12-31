@@ -148,7 +148,8 @@ export function Editor({ start, onSaved }: { start: Item; onSaved: (i: Item) => 
   }, [list, signal, plan, frame, clip, mix, hidden, unseen, writing?.id, item, crop, redacting, trying, clip && clip.unknown(shapesIn(marks) as never).length]);
   const ready = item.kind === 'image' || (item.kind === 'signal' ? !!signal : !!clip), desk = ready ? surface() : null;
   // The demo is one page with nothing to ask, so it can't trace or name.
-  const tools = (desk?.tools ?? []).filter((t) => (t !== 'trace' && t !== 'anatomy') || !DEMO);
+  // Anatomy only knows plain X-rays, so it isn't offered on what says it's something else.
+  const tools = (desk?.tools ?? []).filter((t) => (t !== 'trace' && t !== 'anatomy') || (!DEMO && (t === 'trace' || !/\b(ECG|CT|MRI|ultrasound)\b/i.test(item.title))));
 
   // ---- A clip: playing it, and following what's changed through it
   // Stopped as it's told to: later, and one more tick could undo the frame just chosen.
@@ -536,7 +537,7 @@ export function Editor({ start, onSaved }: { start: Item; onSaved: (i: Item) => 
     <div class="panel__head"><h2 id="crop-title">Crop</h2><button type="button" class="tool" onClick={() => { setCrop(cropBox([0, 0, 1, 1])); setGrip(null); }}>Whole picture</button></div>
     <div class="panel__go"><button type="button" class="button" onClick={doneCrop}>Done</button><button type="button" class="button button--quiet" onClick={() => { setCrop(null); setGrip(null); }}>Cancel</button></div>
   </section> : cut && clip ? <Trim clip={clip} span={cut} crop={item.kind === 'clip' ? item.view?.crop ?? [0, 0, 1, 1] : []} onSpan={(s) => { setCut(s); setFrame(s[0]); setPlaying(!motionReduced()); }} onDone={doneTrim} onCancel={() => setCut(null)} />
-  : picked.length > 0 ? <Details key={chosen.join()} nodes={picked} marks={marks} palette={palette} paper={paper} still={still} anatomy={!!clip && mix > 0} warn={desk.warn ?? null}
+  : picked.length > 0 ? <Details key={chosen.join()} nodes={picked} marks={marks} palette={palette} paper={paper} still={still} anatomy={!!clip && mix > 0} warn={desk.warn ?? null} again={desk.again ?? null}
     onWords={(w) => swap((n) => ({ ...n, ...w }) as Node, chosen, `words ${chosen} ${Object.keys(w)}`)} onLook={(l) => swap((n) => Object.fromEntries(Object.entries({ ...n, ...l }).filter(([, v]) => v !== undefined)) as unknown as Node, chosen)} onShape={(s, key) => set(s, key)} sizes={desk.sizes ?? []}
     onInto={give} onShift={(by) => change(withMarks(shift(marks, chosen[0]!, by)))} onCopy={duplicate} onDelete={removeChosen}
     auto={own} acts={acts} last={canRedact && cells('For good', [<button type="button" class="tool tool--danger" onClick={() => void startRedact()}><EyeClosed size={16} aria-hidden="true" />Redact…</button>])} />
@@ -578,7 +579,7 @@ export function Editor({ start, onSaved }: { start: Item; onSaved: (i: Item) => 
         <aside class="editor__layers" aria-label="Marks">
           {desk && <div class="panel" inert={!!crop || !!cut || !!redacting}>
             {open && known && <Anatomy all={inRegion} left={picks.length} region={region} guess={seen!.guess} least={least} onRegion={setRegion} onLeast={setLeast} onClose={() => { setOpen(false); setRow(null); if (tool === 'anatomy') pick('select'); }} />}
-            <Tree lines={rows} drawn={list} colour={(d) => colourOf(palette, d)} ink={paper ? '#fff' : '#1d1b18'} edges={desk.edges ?? null} chosen={new Set(chosen)} hot={hot?.id ?? null} open={isOpen} onOpen={(k, on) => setFolds((f) => ({ ...f, [k]: on }))} say={desk.say} warn={desk.warn ?? null}
+            <Tree lines={rows} drawn={list} colour={(d) => colourOf(palette, d)} ink={paper ? '#fff' : '#1d1b18'} chosen={new Set(chosen)} hot={hot?.id ?? null} open={isOpen} onOpen={(k, on) => setFolds((f) => ({ ...f, [k]: on }))} say={desk.say} warn={desk.warn ?? null}
               onChoose={(id, more) => (more ? toggle(id) : choose([id]))} onAdd={add} onPlace={dropped} takes={takes} onLight={setLit} onHot={setRow} onNew={newGroup}
               off={off} locks={locks} onOff={(id) => setOff(flip(off, id))} onLock={(id) => { setLocks(flip(locks, id)); setGrip(null); setPointsOf(null); }} onRename={nameIt} onMenu={openMenu} />
           </div>}

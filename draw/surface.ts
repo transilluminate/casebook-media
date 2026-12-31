@@ -53,11 +53,15 @@ export interface Surface<S> {
   trail(tool: ToolId, path: Pt[], u: number, fit?: number): string;
   /** What a tool would make, before it's used: all it could, faintly, and what's under the pointer plainly. */
   preview?(tool: ToolId, at: Pt | null, u: number): string;
+  /** Something to line a shape, or one grip of it, up by, as it's dragged. */
+  guide?(shape: S, grip: string | null, u: number): string;
   /** A shape of a sensible size, in the middle, for anyone who can't or would rather not drag. */
   start(tool: ToolId): S;
   grips(shape: S, how?: Hold): Grip[];
   /** The shape with one grip moved, or all of it (null). free: a handle goes without the other following. even: it keeps its proportions. */
   move(shape: S, grip: string | null, by: Pt, how?: { free?: boolean; even?: boolean; fit?: number }): S;
+  /** On an ECG: beats someone has corrected, found afresh. Null if that would change nothing. */
+  again?(shape: S): S | null;
   /** On a clip: whether it's there on the frame on show. */
   on?(shape: S): boolean;
   /** Whether it has points to show, or could have; and it made of them, if it isn't. */
@@ -90,8 +94,6 @@ export interface Surface<S> {
   warn?(shape: S): string;
   /** The box it fits in: left, top, right, bottom. */
   extent?(shape: S): [number, number, number, number];
-  /** The dash pattern each mark's boxes are edged with, by its number, where some mark has several; else null. */
-  edges?: string[] | null;
   /** Straight lines from corner to corner, for the tools that can be clicked round something. */
   corners?(tool: ToolId, path: Pt[]): S;
   /** Whether an outline's point is a corner; and it made one, or smooth again. Null if it has no such thing. */

@@ -132,6 +132,9 @@ export function Stage(p: Props) {
   const roomy = (e: PointerEvent) => !!(e.target as Element).closest('[data-zone]');
   const under = (e: PointerEvent): string | null => { const g = (e.target as Element).closest<SVGGElement>('[data-id]'); return g && (p.tool === 'select' || !roomy(e)) ? g.dataset['id']! : null; };
 
+  /** On an ECG, the arrow tool over an arrow: it's that one that's wanted, not another on top. */
+  const mine = (e: PointerEvent) => { const id = p.tool === 'arrow' ? under(e) : null; return !!id && p.shapeAt(id)?.shape === 'arrow'; };
+
   // ---- Corner to corner: a click for each, with straight lines between. For what a hand isn't steady enough to draw.
   const corners = useRef<Pt[]>([]), shut = p.tool !== 'line', pair = PAIRS.includes(p.tool), tool = p.tool as ToolId, enough = () => !pair && corners.current.length >= (shut ? 3 : 2);
   const showCorners = (to?: Pt) => { const c = corners.current; setTrail(c.length ? plain.trail(tool, to ? [...c, to] : c, u, fit) + c.map((q, i) => `<circle cx="${q[0]}" cy="${q[1]}" r="${(i ? 3 : 5) * u}" fill="#fff" stroke="#1d1b18" stroke-width="${1.5 * u}"/>`).join('') : ''); };
@@ -173,7 +176,7 @@ export function Stage(p: Props) {
     if (round && !near) { drag.current = { kind: 'round', from: q, moved: false, over: whole ?? over, more }; svg.current!.setPointerCapture(e.pointerId); e.preventDefault(); sheet.current!.focus({ preventScroll: true }); return; }
     if (more && p.tool === 'select') { if (over) p.onChoose(whole ?? over, null, true); return; }
     if (p.held && shape && near) drag.current = { kind: 'move', ids: [p.held], grip: near.id, from: q, moved: false };
-    else if (p.tool !== 'select' && (pen || !(over && p.chosen.has(over)))) { drag.current = { kind: 'draw', path: [q] }; setTrail(plain.trail(tool, [q], u)); }
+    else if (p.tool !== 'select' && !mine(e) && (pen || !(over && p.chosen.has(over)))) { drag.current = { kind: 'draw', path: [q] }; setTrail(plain.trail(tool, [q], u)); }
     else if (over && (e.pointerType !== 'touch' || ((p.chosen.has(over) || whole) && !roomy(e)))) {
       // One of several chosen, or a part of one that is: they all go. Let go without moving, and it's that one.
       const several = !!whole || (p.chosen.has(over) && !p.held); drag.current = { kind: 'move', ids: several ? [...p.chosen].filter((id) => !p.locked.has(id)) : [over], grip: beat, from: q, moved: false }; if (!several) p.onChoose(over, beat); else drag.current.one = over;
@@ -188,11 +191,13 @@ export function Stage(p: Props) {
   const move = (e: PointerEvent) => {
     if (corners.current.length) return showCorners(e.shiftKey ? evened(p.tool, corners.current.at(-1)!, spot(e)) : spot(e));
     const d = drag.current; if (!d && POINTS.includes(p.tool) && e.pointerType !== 'touch') { tip.current = [e.clientX, e.clientY]; placeTag(); p.onSpot(spot(e)); return; }
-    if (!d && plain.preview && e.pointerType !== 'touch') setOver(p.tool === 'beats' ? spot(e) : null); if (!d || d.kind === 'tap') return;
+    if (!d && plain.preview && e.pointerType !== 'touch') setOver(p.tool === 'beats' || (p.tool === 'arrow' && !mine(e)) ? spot(e) : null); if (!d || d.kind === 'tap') return;
     if (d.kind === 'pan') { const dx = e.clientX - d.from[0], dy = e.clientY - d.from[1]; if (d.moved || Math.hypot(dx, dy) > 3) { d.moved = true; busy(true); stage.current!.scrollTo(d.left - dx, d.top - dy); } return; }
     const q = spot(e);
     if (d.kind === 'round') { if (!d.moved && Math.hypot(q[0] - d.from[0], q[1] - d.from[1]) < 4 * u) return; d.moved = true; busy(true); setTrail(`<rect x="${Math.min(q[0], d.from[0])}" y="${Math.min(q[1], d.from[1])}" width="${Math.abs(q[0] - d.from[0])}" height="${Math.abs(q[1] - d.from[1])}" fill="#7fd6ff" fill-opacity=".15" stroke="#1f56b3" stroke-width="${1.5 * u}"/>`); return; }
     if (d.kind === 'draw' && pair) { d.path = [d.path[0]!, e.shiftKey ? evened(p.tool, d.path[0]!, q) : q]; busy(true); setTrail(plain.trail(tool, d.path, u, fit)); return; }
+    // An arrow on an ECG goes where it's let go.
+    if (d.kind === 'draw' && p.tool === 'arrow') { d.path = [q]; busy(true); setTrail(plain.trail(tool, d.path, u)); return; }
     if (d.kind === 'draw') { const last = d.path.at(-1)!; if (Math.hypot(q[0] - last[0], q[1] - last[1]) > 2 * u) { d.path.push(q); busy(true); setTrail(plain.trail(tool, d.path, u, fit)); } return; }
     if (!d.moved && Math.hypot(q[0] - d.from[0], q[1] - d.from[1]) < (e.pointerType === 'touch' ? 6 : 3) * u) return;
     d.moved = true; busy(true); let by: Pt = [q[0] - d.from[0], q[1] - d.from[1]];
@@ -200,7 +205,7 @@ export function Stage(p: Props) {
     // All of it, with Shift: straight along or straight down. With Alt, it's a copy that goes, and this one stays.
     if (!d.grip) { d.another = e.altKey && !!plain.ghost; if (e.shiftKey) by = Math.abs(by[0]) > Math.abs(by[1]) ? [by[0], 0] : [0, by[1]]; }
     const now = new Map(d.ids.map((id) => [id, plain.move(p.shapeAt(id), d.grip, by, { free: e.altKey, even: e.shiftKey, fit })]));
-    if (d.another) setTrail([...now.values()].map((s) => plain.ghost!(s, u, true, false, fit)).join('')); else setTrail(''); setLive(now);
+    if (d.another) setTrail([...now.values()].map((s) => plain.ghost!(s, u, true, false, fit)).join('')); else setTrail(d.ids.length === 1 ? plain.guide?.(now.get(d.ids[0]!), d.grip, u) ?? '' : ''); setLive(now);
   };
   const up = (e: PointerEvent) => {
     const d = drag.current, l = live; drag.current = null; setLive(null); setTrail(''); busy(false);
@@ -231,7 +236,7 @@ export function Stage(p: Props) {
   useLayoutEffect(() => morph(svg.current!, drawn), [drawn]);
 
   return (<>
-    <div ref={stage} class="stage" data-tool={p.tool} data-closer={p.zoom > 1 || undefined} data-hand={hand || undefined} onContextMenu={context}>
+    <div ref={stage} class="stage" data-tool={p.tool} data-pen={(p.tool !== 'select' && !!plain.corners) || undefined} data-closer={p.zoom > 1 || undefined} data-hand={hand || undefined} onContextMenu={context}>
       <div ref={sheet} class="stage__sheet" tabIndex={0} role="group" aria-label={p.label} style={{ width: `calc(min(100cqw - 2 * var(--in), (100cqh - 2 * var(--in)) * ${w / h}) * ${p.zoom})`, minWidth: `${p.least * p.zoom}px`, aspectRatio: `${w} / ${h}` }}>
         {p.children}
         <svg ref={svg} class="stage__marks" viewBox={`${x} ${y} ${w} ${h}`} aria-hidden="true" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel} onPointerLeave={() => { setOver(null); if (POINTS.includes(p.tool)) p.onSpot(null); }}

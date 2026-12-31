@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { eased, edged, handlesAt } from '../draw/bend.ts';
 import { covers, shared, sizeOf } from '../draw/combine.ts';
 import { pictureSurface } from '../draw/picture.ts';
-import { layoutsOf, pageOf, placeAt, signalSurface, xOf, yOf } from '../draw/signal.ts';
+import { layoutsOf, pageOf, placeAt, signalSurface, xOf, yOf, beatsIn, beatsNotT, inDip, pointsDown } from '../draw/signal.ts';
 import { ON_PAPER, ON_SCAN } from '../draw/svg.ts';
 import { itemSchema, type Signal, type SignalItem } from '../format/schema.ts';
 import { readItem } from '../format/store.ts';
@@ -140,4 +140,27 @@ test('text keeps its place and its size on the picture; it’s sized in proporti
   const svg = pictureSurface(plate, drawn([t])).marks({ u: 1, chosen: new Set() }); assert.match(svg, /RV &#60;big&#62;<\/tspan>/); assert.match(svg, /&#38; thin/); assert.doesNotMatch(svg, /class="badge"/);
   // In a label with something else to carry the number, it hasn't one of its own.
   const both = pictureSurface(plate, drawn([{ id: 'g', shape: 'group', label: 'Clot', children: [t, { id: 'p', shape: 'point', at: [0.1, 0.1] }] }])).marks({ u: 1, chosen: new Set() }); assert.equal(both.match(/class="badge"/g)!.length, 1);
+});
+test('T waves as tall as the beats aren’t counted, and only beats someone has corrected are written down', () => {
+  // Every 1.5 s: a beat down, then 300 ms later a T wave up, as tall and as sharp.
+  const bump = (t: number, at: number) => Math.exp(-(((t - at) / 0.03) ** 2)), v = Array.from({ length: 2500 }, (_, i) => Math.round([0.5, 2, 3.5, 5, 6.5, 8, 9.5].reduce((s, b) => s - 900 * bump(i / 250, b) + 950 * bump(i / 250, b + 0.3), 0)));
+  assert.equal(beatsIn(v, 250, 0, 10).length, 14); assert.deepEqual(beatsNotT(v, 250, 0, 10), [0.5, 2, 3.5, 5, 6.5, 8, 9.5]);
+  const media = { file: 's.json', sha256: '', rate: 250, seconds: 10, leads: ['II'] }, s = signalSurface(media, [], { rate: 250, leads: { II: v } }, { kind: 'rows', leads: ['II'] }), made = s.make('beats', [[100, s.page.cells[0]!.zero]], 0.2) as any; assert.equal(made.times, undefined); assert.equal(s.say(made), '7 beats, II, 0.00 to 10.00 s'); assert.equal(s.again!(made), null); assert.equal(s.again!({ ...made, times: beatsNotT(v, 250, 0, 10) }), null); assert.deepEqual(s.again!({ ...made, times: [0.5, 2] }), made);
+  // One early beat among many isn't a T wave.
+  const w = v.map((_, i) => Math.round([1, 2, 3, 4, 5, 6].reduce((x, b) => x + 900 * bump(i / 250, b), -900 * bump(i / 250, 3.35)))); assert.equal(beatsNotT(w, 250, 0, 10).length, beatsIn(w, 250, 0, 10).length);
+});
+test('an arrow goes under a dip and over anything else, and a row of beats that go both ways keeps its arrows on top', () => {
+  const bump = (t: number, at: number, wide = 0.03) => Math.exp(-(((t - at) / wide) ** 2)), of = (f: (t: number) => number) => Array.from({ length: 500 }, (_, i) => Math.round(f(i / 250)));
+  const down = of((t) => -900 * bump(t, 1, 0.05)), up = of((t) => 100 * bump(t, 1)), both = of((t) => 600 * bump(t, 0.98, 0.012) - 700 * bump(t, 1.02, 0.012)), slope = of((t) => t * 500);
+  assert.deepEqual([down, up, slope, of(() => 0)].map((v) => inDip(v, 250, 1)), [true, false, false, false]); assert.deepEqual([0.98, 1.02].map((t) => inDip(both, 250, t)), [false, true]); assert.deepEqual([down, up, both].map((v) => pointsDown(v, 250, [1.02])[0]), [true, false, false]);
+  const row = (...downs: number[]) => { const at = downs.map((_, i) => i * 0.8 + 0.5); return pointsDown(Array.from({ length: 1200 }, (_, i) => at.reduce((s, a, k) => s + 500 * bump(i / 250, a - 0.02, 0.012) - downs[k]! * bump(i / 250, a + 0.02, 0.012), 0)), 250, at); };
+  assert.deepEqual(row(400, 400, 1000, 400, 400), [false, false, false, false, false]); assert.deepEqual(row(100, 100, 2500, 100, 100), [false, false, true, false, false]); assert.deepEqual(row(1500, 1500, 500, 1500, 100), [true, true, true, true, false]);
+  const y = (v: number[]) => { const s = signalSurface({ file: 's.json', sha256: '', rate: 250, seconds: 2, leads: ['II'] }, [{ id: 'a', shape: { id: 'a', shape: 'arrow', lead: 'II', at: 1 }, n: null } as any], { rate: 250, leads: { II: v } }, { kind: 'rows', leads: ['II'] }), [, base, tip] = /M[\d.]+ ([\d.]+)L[\d.]+ ([\d.]+)L/.exec(s.marks({ u: 0.2, chosen: new Set() } as any))!.map(Number) as [number, number, number]; return { base, tip, c: s.page.cells[0]! }; };
+  const d = y(down), o = y(up); assert.ok(d.tip > yOf(d.c, -0.9) && d.base > d.tip && d.base < d.c.bottom); assert.ok(o.tip < yOf(o.c, 0.1) && o.base < o.tip);
+});
+test('arrows with one label wear its number once, off the trace, on each stretch of the lead', () => {
+  const v = Array.from({ length: 2500 }, (_, i) => Math.round(-1500 * Math.exp(-((((i / 250) % 1.7 - 0.55) / 0.04) ** 2))));
+  const at = [0.001, 0.34, 0.71, 1.08, 1.44, 1.79, 2.09, 4], s = signalSurface({ file: 's.json', sha256: '', rate: 250, seconds: 10, leads: ['II'] }, [...at.map((t, i) => ({ id: `a${i}`, shape: { id: `a${i}`, shape: 'arrow', lead: 'II', at: t }, n: 0 })), { id: 'z', shape: { id: 'z', shape: 'arrow', lead: 'II', at: 6 }, n: 1 }] as any, { rate: 250, leads: { II: v } }, { kind: 'rows', leads: ['II'] });
+  const badges = [...s.marks({ u: 0.2, chosen: new Set() } as any).matchAll(/class="badge"><circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)".*?>(\d+)<\/text>/g)].map((m) => m.slice(1).map(Number)), c = s.page.cells[0]!; assert.deepEqual(badges.map((b) => b[3]), [1, 2]);
+  for (const [x, y, r] of badges) assert.ok(v.every((mv, i) => Math.hypot(xOf(c, i / 250) - x!, yOf(c, mv / 1000) - y!) > r!));
 });

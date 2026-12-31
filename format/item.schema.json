@@ -50,6 +50,29 @@
             },
             "says": {
               "type": "string"
+            },
+            "figure": {
+              "type": "object",
+              "properties": {
+                "paper": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "journal": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "which": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "paper",
+                "journal",
+                "which"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -295,6 +318,29 @@
             },
             "says": {
               "type": "string"
+            },
+            "figure": {
+              "type": "object",
+              "properties": {
+                "paper": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "journal": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "which": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "paper",
+                "journal",
+                "which"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -613,6 +659,29 @@
             },
             "says": {
               "type": "string"
+            },
+            "figure": {
+              "type": "object",
+              "properties": {
+                "paper": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "journal": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "which": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "paper",
+                "journal",
+                "which"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [

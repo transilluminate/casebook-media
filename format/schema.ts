@@ -142,6 +142,8 @@ const about = {
     saved: day,
     /** What the source says it shows. For whoever is choosing: it gives the answer away. */
     says: z.string().optional(),
+    /** A figure printed in an open paper: ref is the paper's DOI, author who wrote it. */
+    figure: z.strictObject({ paper: words, journal: words, which: words }).optional(),
   }),
   licence: z.enum(Object.keys(LICENCES) as [Licence, ...Licence[]], 'not a licence this can carry (NoDerivatives rules out drawing over it)'),
   /** The credit line, worded as the source asks, ready to show: some of its parts are links. */

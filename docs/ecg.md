@@ -12,6 +12,7 @@ What's fetched from PhysioNet is kept in `.cache/ptb-xl`: a 7 MB index the first
 
 - **Beat detection** shows the beats it finds on every lead. Click a lead to take them all, or drag along part of one; drag the ends of its box to change that. Drag one arrow to move that beat, press Delete to take it away, or double-click to add one.
 - **Box** and **Arrow** mark anything else, on any lead. **Several shapes, one label**: choose the label, then draw. So "No P waves" can be in three leads and still be one thing.
+- **To place an arrow exactly**, hold the button down and drag: it goes where you let go. To move one, drag it, whichever tool you have.
 - **12-lead** and **Rhythm strip**, at the top, are two views of the same ECG. A mark shows in both, wherever its lead is.
 
 Everything else is as in [Drawing](drawing.md).

@@ -32,3 +32,23 @@ test('one that’s here already is opened, not added twice; and no connection sa
   const asked = await standIn(page); await page.goto('/#ecg'); await page.getByRole('button', { name: /^102.*in library/ }).click(); await page.getByRole('button', { name: 'Open', exact: true }).click(); await expect(page).toHaveURL(/#ecg-af-fast$/); expect(asked.some((a) => a.startsWith('POST'))).toBe(false);
   await page.route('**/__ecg/**', (r) => r.fulfill({ status: 502, json: { error: 'There’s no connection to PhysioNet' } })); await page.goto('/#'); await page.reload(); await page.goto('/#ecg'); await expect(page.getByRole('alert')).toHaveText('There’s no connection to PhysioNet.');
 });
+test('an arrow shows where it would go, goes where it’s let go, and is moved with the same tool, not covered by another', async ({ page }) => {
+  await page.goto('/#an-ecg-rate-about-140'); const marks = page.locator('.stage__marks'); await expect(marks).toBeVisible(); await page.getByLabel('Rhythm strip (II)').check(); const rows = page.locator('.row__main'), had = await rows.count(), last = async () => Number(/([\d.]+) s$/.exec((await rows.last().textContent())!)![1]);
+  await page.getByRole('button', { name: 'Arrow', exact: true }).click(); const r = (await marks.boundingBox())!, x = (t: number) => r.x + (r.width * (10 + t * 25)) / 260, y = r.y + r.height / 2, ghost = page.locator('.stage__marks > g[pointer-events=none]'), line = async () => { const b = (await ghost.locator('path').first().boundingBox())!; return b.x + b.width / 2; };
+  await expect(ghost).toHaveCount(0); await page.mouse.move(x(2), y); await expect(ghost.locator('path')).toHaveCount(2); expect(Math.abs((await line()) - x(2))).toBeLessThan(1.5); expect(await rows.count()).toBe(had);
+  // Held, it follows; let go, it's there.
+  await page.mouse.down(); await page.mouse.move(x(3), y, { steps: 5 }); expect(Math.abs((await line()) - x(3))).toBeLessThan(1.5); await page.mouse.move(x(4), y); expect(await rows.count()).toBe(had); await page.mouse.up(); await expect(rows).toHaveCount(had + 1); expect(Math.abs((await last()) - 4)).toBeLessThan(0.02);
+  // Straight onto the one there, with the tool still on: nothing's offered on top of it, and it's that one that moves.
+  const a = (await page.locator('.stage__marks [data-id="arrow"] circle').first().boundingBox())!, at = [a.x + a.width / 2, a.y + a.height / 2] as const; await page.mouse.move(at[0] + 1, at[1]); await expect(ghost).toHaveCount(0); await page.mouse.move(...at); await page.mouse.down(); await page.mouse.move(at[0] + 20, at[1], { steps: 4 }); await expect(page.locator('.stage__marks > path')).toHaveCount(1); await page.mouse.move(at[0] + x(5) - x(4), at[1]); await page.mouse.up(); await expect(rows).toHaveCount(had + 1); expect(Math.abs((await last()) - 5)).toBeLessThan(0.02); await expect(page.locator('.stage__marks > path')).toHaveCount(0);
+  // The tool's still on, for another.
+  await page.mouse.click(x(7), y); await expect(rows).toHaveCount(had + 2);
+});
+test('over beats already found, a drawing tool’s pointer is the one it has everywhere else, and it draws there', async ({ page }) => {
+  await page.goto('/#an-ecg-rate-about-140'); const marks = page.locator('.stage__marks'), rows = page.locator('.row__main'); await expect(marks).toBeVisible(); await page.getByLabel('Rhythm strip (II)').check();
+  const r = (await marks.boundingBox())!, x = (t: number) => r.x + (r.width * (10 + t * 25)) / 260, y = r.y + r.height * 0.7, cursor = () => page.evaluate(([a, b]) => { const e = document.elementFromPoint(a!, b!)!; return [getComputedStyle(e).cursor, !!e.closest('[data-zone]')]; }, [x(3), y]), tool = (name: string) => page.getByRole('button', { name, exact: true }).click();
+  await tool('Beat detection'); await page.mouse.click(x(5), y); await page.keyboard.press('Escape'); await page.keyboard.press('Escape'); await tool('Select'); const had = await rows.count(); expect(await cursor()).toEqual(['pointer', true]);
+  for (const t of ['Box', 'Arrow', 'Beat detection']) { await tool(t); expect(await cursor(), t).toEqual(['crosshair', true]); }
+  await tool('Box'); await page.mouse.move(x(3), y); await page.mouse.down(); await page.mouse.move(x(3.4), y + 20, { steps: 3 }); await page.mouse.up(); await expect(rows).toHaveCount(had + 1); await expect(rows.last()).toHaveText(/^Box, II, 3\.0/);
+  // What the arrow tool moves rather than covers says so.
+  await tool('Arrow'); await page.mouse.click(x(6), y); await page.keyboard.press('Escape'); await tool('Arrow'); expect(await marks.locator('[data-arrow]').last().evaluate((e) => getComputedStyle(e).cursor)).toBe('move');
+});

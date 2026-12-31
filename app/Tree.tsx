@@ -10,7 +10,7 @@ const ICONS = { box: Square, area: Lasso, line: Spline, ellipse: Circle, point: 
 const iconOf = (s: Shape | Combined) => s.shape === 'group' ? SquaresUnite : 'heads' in s && s.heads ? MoveUpRight : ICONS[s.shape === 'outline' ? (s.closed ? 'area' : 'line') : s.shape];
 
 interface Props {
-  lines: Line[]; drawn: Drawn[]; colour: (d: Drawn) => string; ink: string; /** The dashes that tell labels' boxes apart, if they're in use. */ edges: string[] | null;
+  lines: Line[]; drawn: Drawn[]; colour: (d: Drawn) => string; ink: string;
   chosen: ReadonlySet<string>; hot: string | null;
   open: (key: string) => boolean; onOpen: (key: string, on: boolean) => void;
   say: (s: any) => string; warn: ((s: any) => string) | null;
@@ -122,7 +122,7 @@ function Row({ l, nth, part, role, depth, ...p }: Props & Drawing & { l: Line; /
   const { node, found, home } = l, on = p.open(l.key), folds = l.lines.length > 0, sure = found && percent(found);
   const mine = node ? p.drawn.find((d) => d.owner === node.id) : undefined, chosen = !!node && p.chosen.has(node.id);
   /** What's chosen is folded away in it. */
-  const holds = !chosen && !on && !!node && all(kids(node)).some((s) => p.chosen.has(s.id)), boxes = p.edges && mine && p.drawn.some((d) => d.owner === node!.id && d.shape.shape === 'box');
+  const holds = !chosen && !on && !!node && all(kids(node)).some((s) => p.chosen.has(s.id));
   const name = nameOfLine(l, p.say, role, nth), drawnOne = node && (!isGroup(node) || node.combined);
   const Icon = found ? CircleDashed : role ? (role === 'cut' ? Scissors : SquaresIntersect) : drawnOne ? iconOf(node as Shape | Combined) : null, shapes = node ? kids(node).length : 0;
   const press = (e: MouseEvent) => { if (found) p.onAdd([found]); else if (node) p.onChoose(node.id, e.shiftKey || e.metaKey || e.ctrlKey); else p.onOpen(l.key, !on); };
@@ -134,7 +134,6 @@ function Row({ l, nth, part, role, depth, ...p }: Props & Drawing & { l: Line; /
         <button key="main" type="button" class="row__main" aria-pressed={node ? chosen : undefined} onClick={press} onDblClick={() => { if (node && !p.moving) p.onRename(); }} onFocus={() => { if (found) p.onHot(found.id); }} onBlur={() => { if (found) p.onHot(null); }}>
           {mine ? <span class="row__n" style={{ background: p.colour(mine), color: p.ink }}>{mine.n! + 1}</span> : Icon && <span class="row__icon" style={drawnOne ? { '--tone': p.colour(p.drawn.find((d) => d.id === node!.id)!) } : undefined}><Icon size={16} aria-hidden="true" /></span>}
           <span class={`row__name${node && labelled(node) && !part || home ? ' row__name--label' : ''}`}>{found && <span class="visually-hidden">Add </span>}{name}</span>
-          {boxes && <svg class="row__edge" viewBox="0 0 9 5" aria-hidden="true"><rect x=".5" y=".5" width="8" height="4" rx=".6" fill={p.colour(mine!)} fill-opacity=".08" stroke={p.colour(mine!)} stroke-width=".7" stroke-dasharray={p.edges![mine!.n! % 4]} stroke-linecap={mine!.n! % 4 > 1 ? 'round' : 'butt'} /></svg>}
           {found ? <span class="row__more">{sure}%</span> : home && l.left.length ? <span class="row__more">{shapes} of {shapes + l.left.length}</span> : !on && shapes > 0 && <span class="row__more">{shapes}</span>}
         </button>
         {node && ([['off', p.off.has(node.id), p.onOff, 'Hide', 'Show', Eye, EyeOff], ['lock', p.locks.has(node.id), p.onLock, 'Lock', 'Unlock', LockOpen, Lock]] as const).map(([key, set, work, yes, no, Off, On]) => <button key={key} type="button" class="row__do" data-set={set || undefined} aria-label={`${set ? no : yes}: ${name}`} title={set ? no : yes} onClick={() => work(node.id)}>{set ? <On size={14} aria-hidden="true" /> : <Off size={14} aria-hidden="true" />}</button>)}

@@ -8,6 +8,6 @@ If [Casebook](https://github.com/transilluminate/casebook) is in the folder besi
 
 - **It's Casebook's own copy.** Change something here and Casebook's stays as it was till you press **Update Casebook**. That replaces everything but `spot:`, the question a case asks about the picture. If that asks for a mark you've since deleted, it says so and changes nothing.
 - **Unchecked marks go too**, headed as an unreviewed draft.
-- **What can't go:** ECGs that aren't 12-lead ones from PTB-XL, and pictures from anywhere but Radiopaedia, Wikimedia Commons, NC Commons and The POCUS Atlas. Shapes with no label still show on a picture, but are left out on an ECG.
+- **What can't go:** ECGs that aren't 12-lead ones from PTB-XL or traced from an open paper, and pictures from anywhere but Radiopaedia, Wikimedia Commons, NC Commons, The POCUS Atlas and open papers. A mark on a traced ECG has to be where the paper shows that lead. Shapes with no label still show on a picture, but are left out on an ECG.
 
 **Deleting** an item, with the bin on its card, takes its marks too and can't be undone. One that a case shows can't be deleted till it's taken out of the case.

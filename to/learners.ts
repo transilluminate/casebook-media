@@ -12,7 +12,7 @@ import type { ClipItem, ImageItem, Item, Node, SignalItem, SignalShape } from '.
 import { drawn, isCombined, isGroup, labelled, labelsOf, shapesIn, type Drawn, type Label } from '../format/tree.ts';
 
 /** Why Casebook can't show something, if it can't. */
-export const whyNot = (i: Item): string => (i.kind === 'signal' ? (i.source.site === 'ptb-xl' && i.media.leads.length === 12 ? '' : 'Casebook only shows 12-lead ECGs from PTB-XL') : TAKES.includes(i.source.site) ? '' : 'Casebook only takes pictures from Radiopaedia, Wikimedia Commons, NC Commons and The POCUS Atlas');
+export const whyNot = (i: Item): string => (i.kind === 'signal' ? ((i.source.site === 'ptb-xl' || i.source.figure) && i.media.leads.length === 12 ? '' : 'Casebook only shows 12-lead ECGs, from PTB-XL or open papers') : i.source.figure || TAKES.includes(i.source.site) ? '' : 'Casebook only takes pictures from Radiopaedia, Wikimedia Commons, NC Commons, The POCUS Atlas and open papers');
 const TAKES = ['radiopaedia', 'wikimedia-commons', 'nc-commons', 'pocus-atlas'];
 /** On an ECG: where it is, as Casebook writes it. `lead` is the first; anything on another says which. Casebook draws these itself, on its strip or its 12-lead. */
 type On<T> = T & { lead?: string }; type Box = { from: number; to: number; mv?: [number, number] }; type Beats = { from: number; to: number; label?: string; gaps?: true; times?: number[] };

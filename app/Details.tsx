@@ -13,7 +13,7 @@ type Words = Partial<Pick<Node, 'label' | 'describe'>>;
 type Look = { [K in keyof Style | 'tissue']?: Node[K] | undefined };
 interface Props {
   nodes: Node[]; marks: Node[]; palette: Record<NonNullable<Style['colour']>, string>; /** The colour it'd be if it weren't given one. */ auto: string; paper: boolean; /** Not a clip, or a trace. */ still: boolean; /** The drawn anatomy is showing. */ anatomy: boolean;
-  warn: ((s: any) => string) | null;
+  warn: ((s: any) => string) | null; again: ((s: any) => Shape | null) | null;
   onWords: (w: Words) => void; onLook: (l: Look) => void; onShape: (s: Shape, key?: string) => void;
   /** Small, medium and large type. */ sizes: readonly number[];
   onInto: (id: string | null | 'new') => void; onShift: (by: -1 | 1) => void; onCopy: () => void; onDelete: () => void;
@@ -39,7 +39,7 @@ export function Details(p: Props) {
   const shapes = p.nodes.flatMap((x) => all([x]).filter((y) => !isGroup(y))) as Shape[], closed = shapes.some((x) => ['box', 'area', 'ellipse'].includes(x.shape) || (x.shape === 'outline' && x.closed)), lined = closed || shapes.some((x) => x.shape === 'line' || x.shape === 'outline'), colour = same((x) => x.colour), fill = same((x) => x.fill) ?? given;
   const ids = new Set(p.nodes.flatMap((x) => all([x]).map((y) => y.id))), part = !!wholeOf(p.marks, p.nodes[0]!.id), can = p.nodes.every(solid), homes = all(p.marks).filter((x) => !ids.has(x.id) && (isCombined(x) ? can && p.still : !partOf(x) && !wholeOf(p.marks, x.id) && (isGroup(x) || labelled(x)))), name = n ? n.label?.trim() || (isGroup(n) ? what(n) : n.op === 'cut' ? 'cut-out' : '') : '', bends = p.still && s && (s.shape === 'area' || s.shape === 'line') && (s.points.length > 2 || s.handles), written = s?.shape === 'text', line = s && (s.shape === 'line' || (s.shape === 'outline' && !s.closed));
   const lentLine = over.findLast((x) => x.line !== undefined)?.line ?? 'solid', edge = same((x) => x.line ?? lentLine);
-  const warning = s && p.warn?.(s), keys = s?.shape === 'outline' ? Object.keys(s.keys) : null, beats = s?.shape === 'beats';
+  const warning = s && p.warn?.(s), keys = s?.shape === 'outline' ? Object.keys(s.keys) : null, beats = s?.shape === 'beats', again = s && p.again?.(s);
   return (
     <section class="details details--parts" aria-label="Chosen">
       <div class="panel__head"><h2 class="details__what">{!n ? `${p.nodes.length} chosen` : s ? kindOf(s) : what(n)}</h2>
@@ -71,7 +71,7 @@ export function Details(p: Props) {
       <Part name="Shape">
         {p.acts.shape}
         {beats && <label class="option"><input type="checkbox" checked={!!s.gaps} onChange={() => { const { gaps, ...rest } = s; p.onShape(gaps ? rest : { ...rest, gaps: true }); }} />Show the time between beats</label>}
-        {beats && s.times && <button type="button" class="link-button" onClick={() => { const { times: _, ...rest } = s; p.onShape(rest); }}>Find the beats again</button>}
+        {again && <button type="button" class="link-button" onClick={() => p.onShape(again)}>Find the beats again</button>}
         {bends && <div class="details__row"><strong aria-hidden="true">Edge</strong><span class="ops ops--fill" role="group" aria-label="Edge">{[true, false].map((on) => <button key={String(on)} type="button" class="tool" aria-pressed={!!s.smooth === on} onClick={() => p.onShape(edged(s, on))}>{on ? 'Curved' : 'Straight'}</button>)}</span></div>}
         {bends && <div class="details__row"><span class="cells"><button type="button" class="tool" onClick={() => p.onShape(eased(s, s.shape === 'area'))}>Smooth out</button></span></div>}
       </Part>

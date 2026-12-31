@@ -7,7 +7,9 @@ import { parse } from 'yaml';
 import { casebookAt, inCasebook, versionOf } from '../to/casebook.ts';
 import { whyNot } from '../to/learners.ts';
 import { putIn } from '../to/put.ts';
-import { readItem } from '../format/store.ts';
+import { itemSchema } from '../format/schema.ts';
+import { readItem, sha256 } from '../format/store.ts';
+import { fromCasebook } from '../from/casebook.ts';
 
 const item = (id: string, sha256: string, source: object = { site: 'radiopaedia', ref: '1' }) => ({ id, media: { sha256 }, source }) as any;
 /** A small Casebook: files by their path in content/. */
@@ -48,4 +50,18 @@ test('puts an ECG there with its marks as Casebook draws them, in the one it had
 test('says why something can’t go, and won’t write to a Casebook too old to read it', () => {
   assert.equal(whyNot(real('ct-subdural').item), ''); assert.equal(whyNot(real('ecg-af-fast').item), ''); assert.match(whyNot(real('pvcs-two-shapes').item), /12-lead/); assert.match(whyNot({ ...real('ct-subdural').item, source: { site: 'elsewhere' } }), /only takes pictures from/);
   const { dir, item } = real('ct-subdural'), at = casebook({ 'media/head/x/media.yaml': '' }); assert.throws(() => putIn(at, item, dir, { drawing }), /too old/); assert.throws(() => putIn(casebook({ ...READS, 'media/head/x/media.yaml': '' }), item, dir, {}), /didn’t send/);
+});
+test('a figure from an open paper comes from Casebook with its credit, and goes back to the same place just as it was', () => {
+  const picture = fs.readFileSync('items/xray-hip/image.jpg'), source = { site: 'figure', by: 'Someone A', paper: 'A case', journal: 'A journal 2019', doi: '10.1234/abc', figure: 'Figure 2', saved: '2026-12-27' };
+  const at = casebook({ ...READS, 'media/heart/a-figure/media.yaml': `# UNREVIEWED DRAFT: not checked by a clinician. Not for clinical use.\n# A real patient.\ntitle: 12-lead ECG\nalt: Wide complexes\nfile: image.jpg\nsha256: ${sha256(picture)}\nsource: ${JSON.stringify(source)}\nlicence: CC BY 4.0\nlayers: []\n` }), folder = path.join(at, 'content/media/heart/a-figure'); fs.writeFileSync(path.join(folder, 'image.jpg'), picture);
+  const { item } = fromCasebook(folder); itemSchema.parse(item); assert.equal(item.source.says, 'A real patient.'); assert.equal(item.credit.map((c) => c.text).join(''), 'Someone A. A case. A journal 2019. Figure 2'); assert.equal(item.credit[1]!.url, 'https://doi.org/10.1234/abc'); assert.equal(whyNot(item), '');
+  const p = putIn(at, item, folder, { drawing }); assert.equal(p.folder, 'content/media/heart/a-figure'); assert.deepEqual(read(at, p.folder).yaml.source, source);
+});
+test('an ECG traced from an open paper goes to Casebook crediting it, comes back just as it was, and has marks only where it was printed', () => {
+  const { dir, item } = real('ecg-slow-broad'), at = casebook({ ...READS }); assert.equal(whyNot(item), ''); item.title = 'A traced one';
+  item.marks = [{ id: 'p', label: 'P waves', shape: 'group', children: [{ id: 'a', shape: 'arrow', lead: 'III', at: 0.336, text: 'P' }, { id: 'b', shape: 'arrow', lead: 'III', at: 1.079 }] }, { id: 'q', label: 'Beats', shape: 'beats', lead: 'II', from: 0, to: 10 }];
+  const p = putIn(at, item, dir, {}), folder = path.join(at, p.folder), { yaml } = read(at, p.folder); assert.equal(p.folder, 'content/media/ecg/ecg-slow-broad');
+  assert.deepEqual(yaml.source, { site: 'figure', by: 'Diribe N, Le J', paper: item.source.figure.paper, journal: 'Clinical Practice and Cases in Emergency Medicine 2019', doi: '10.5811/cpcem.2019.5.43118', figure: 'The Image', saved: '2026-12-27' }); assert.equal(yaml.file, 'ecg.json'); assert.equal(yaml.licence, 'CC BY 4.0');
+  const back = fromCasebook(folder).item; itemSchema.parse(back); const { says: _, ...source } = item.source; assert.deepEqual(back.source, source); assert.deepEqual(back.credit, item.credit); assert.deepEqual(back.media, item.media); assert.equal(back.marks.length, 2);
+  item.marks[0].children.push({ id: 'c', shape: 'arrow', lead: 'V1', at: 1 }); assert.throws(() => putIn(at, item, dir, {}), /“P waves” is on V1 at 1 s, and the print only shows V1 from 5 to 7.5 s/); item.marks[0].children[2].at = 6; putIn(at, item, dir, {});
 });
