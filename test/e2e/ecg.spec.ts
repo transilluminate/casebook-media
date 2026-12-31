@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { calm } from './calm.ts';
 
-const signal = fs.readFileSync('items/ecg-af-fast/signal.json', 'utf8'), one = (id: number, here: string | null = null) => ({ id, age: 70, sex: 'F', says: { AFIB: 0 }, human: true, noisy: false, report: 'af', measures: { rate: id, pr: null, qrs: 80, qt: 340, qtc: 450 }, here });
+const signal = fs.readFileSync('items/ecg-af-fast/signal.json', 'utf8'), one = (id: number, here: string | null = null) => ({ id, age: 70, sex: 'F', says: { AFIB: 0 }, human: true, noisy: false, report: id === 101 ? 'vorhofflimmern/-flattern lagetyp normal    niederspannung 4.46      unbestÄtigter bericht' : 'af', measures: { rate: id, pr: null, qrs: 80, qt: 340, qtc: 450 }, here });
 /** PhysioNet's part, played by stand-ins: 60 ECGs, the third of them already in the library. */
 const standIn = async (page: Page) => {
   const asked: string[] = [], all = Array.from({ length: 60 }, (_, i) => one(100 + i, i === 2 ? 'ecg-af-fast' : null));
@@ -51,4 +51,9 @@ test('over beats already found, a drawing tool’s pointer is the one it has eve
   await tool('Box'); await page.mouse.move(x(3), y); await page.mouse.down(); await page.mouse.move(x(3.4), y + 20, { steps: 3 }); await page.mouse.up(); await expect(rows).toHaveCount(had + 1); await expect(rows.last()).toHaveText(/^Box, II, 3\.0/);
   // What the arrow tool moves rather than covers says so.
   await tool('Arrow'); await page.mouse.click(x(6), y); await page.keyboard.press('Escape'); await tool('Arrow'); expect(await marks.locator('[data-arrow]').last().evaluate((e) => getComputedStyle(e).cursor)).toBe('move');
+});
+test('a report in German is put in English, with the German under it; one in English is left be', async ({ page }) => {
+  await standIn(page); await page.goto('/#ecg'); const said = page.locator('.ecg-find__one'); await expect(said).toContainText('Report: af'); await expect(said.locator('[lang]')).toHaveCount(0);
+  await page.getByRole('button', { name: /^101/ }).click(); await expect(said).toContainText('Report: Atrial fibrillation or flutter, normal axis, low voltage. Unconfirmed report.In German:'); await expect(said.locator('[lang=de]')).toHaveText('vorhofflimmern/-flattern lagetyp normal niederspannung 4.46 unbestätigter bericht');
+  await page.goto('/#ecg-first-degree-block'); await page.getByText('Source description').click(); await expect(page.locator('.about__says')).toContainText('Report: Sinus rhythm, first-degree AV block, normal axis'); await expect(page.locator('.about__says [lang=de]')).toContainText('sinusrhythmus a-v block i');
 });

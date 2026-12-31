@@ -5,6 +5,7 @@ import { drawSignal, layoutsOf } from '../draw/signal.ts';
 import type { Item, Signal } from '../format/schema.ts';
 import type { Answer, Shown, Statement } from '../from/ptbxl.ts';
 import { addEcg, ecgAnswer, ecgSignal, ecgStatements } from './data.ts';
+import { Report } from './Report.tsx';
 
 const RANGES = [['rate', 'Rate', '/min'], ['pr', 'PR', 'ms'], ['qrs', 'QRS', 'ms'], ['qtc', 'QTc', 'ms']] as const;
 const KINDS = [['rhythm', 'Rhythm'], ['diagnosis', 'Diagnosis'], ['shape', 'Shape']] as const;
@@ -60,7 +61,7 @@ export function FindEcg({ onAdded }: { onAdded: (i: Item) => void }) {
               <button type="button" class="button button--small" disabled={busy} onClick={() => void use()}><PenLine size={16} aria-hidden="true" />{ecg.here ? 'Open' : busy ? 'Adding…' : 'Mark up'}</button></div></div>
             {signal?.id === ecg.id ? <div class="ecg-find__trace" dangerouslySetInnerHTML={{ __html: drawSignal({ alt: `12-lead ECG ${ecg.id}`, media: { file: 'signal.json', sha256: '', rate: signal.signal.rate, seconds: 10, leads: Object.keys(signal.signal.leads) }, marks: [] }, signal.signal, layoutsOf(Object.keys(signal.signal.leads))[0]!.layout, false) }} /> : <div class="ecg-find__trace ecg-find__trace--wait"><p class="quiet">Loading…</p></div>}
             <p><strong>{Object.entries(ecg.says).sort(([a], [b]) => Number(b === ask.code) - Number(a === ask.code)).map(([c, n]) => `${name(c)}${n > 0 && n < 100 ? ` (${n}% likely)` : ''}`).join(' · ')}</strong></p>
-            <p class="quiet">{[ecg.sex === 'F' ? 'Woman' : ecg.sex === 'M' ? 'Man' : '', ageOf(ecg)].filter(Boolean).join(', ')}{ecg.human ? '' : ' · not human-checked'}{measured && <><br />{measured}</>}{ecg.report && <><br />Report: {ecg.report}</>}</p>
+            <p class="quiet">{[ecg.sex === 'F' ? 'Woman' : ecg.sex === 'M' ? 'Man' : '', ageOf(ecg)].filter(Boolean).join(', ')}{ecg.human ? '' : ' · not human-checked'}{measured && <><br />{measured}</>}{ecg.report && <><br /><Report of={ecg.report} /></>}</p>
           </> : answer && <p class="quiet">Nothing matches.</p>}
         </section>
       </div>
