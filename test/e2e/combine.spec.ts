@@ -85,6 +85,6 @@ test('redacted: any shape, in a colour picked from the picture and shown first; 
   const at = (x: number, y: number) => page.evaluate(async ([x, y]) => { const src = document.querySelector('.stage__base image')!.getAttribute('href')!, b = await createImageBitmap(await (await fetch(src!)).blob()), c = new OffscreenCanvas(b.width, b.height).getContext('2d')!; c.drawImage(b, 0, 0); return [...c.getImageData(x! * b.width, y! * b.height, 1, 1).data].slice(0, 3); }, [x, y]);
   for (const [x, y] of [[0.42, 0.45], [0.5, 0.45], [0.5, 0.41]] as Q[]) for (const v of await at(x, y)) expect(v).toBeGreaterThan(245); for (const v of await at(0.41, 0.41)) expect(v, 'an oval, not the box round it').toBeLessThan(200);
   // Undo brings back the shape, and only that.
-  await page.getByRole('button', { name: 'Undo' }).click(); await expect(row(page, /^Oval/)).toHaveCount(1); for (const v of await at(0.5, 0.45)) expect(v).toBeGreaterThan(245); await expect(page.getByRole('button', { name: 'Saved' })).toBeVisible({ timeout: 5000 }); expect(sum(file())).not.toBe(was);
+  await page.getByRole('button', { name: 'Undo', exact: true }).click(); await expect(row(page, /^Oval/)).toHaveCount(1); for (const v of await at(0.5, 0.45)) expect(v).toBeGreaterThan(245); await expect(page.getByRole('button', { name: 'Saved' })).toBeVisible({ timeout: 5000 }); expect(sum(file())).not.toBe(was);
   await page.reload(); await expect(page.locator('.stage__marks')).toBeVisible(); for (const v of await at(0.5, 0.45)) expect(v).toBeGreaterThan(245);
 });

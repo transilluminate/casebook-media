@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { APP } from '../ports.ts';
 import { calm } from './calm.ts';
 
 // What's in the library, and taking things out of it.
@@ -25,7 +26,7 @@ test('one a case shows says so, and can’t be deleted, whatever asks; one Caseb
   put('media/head/ct-subdural/media.yaml', `sha256: ${sha('ct-subdural')}`); put('media/ecg/ecg-af-fast/media.yaml', `sha256: ${sha('ecg-af-fast')}`); put('cases/a/fall/case.yaml', 'title: A fall on the ward'); put('cases/a/fall/case.ink', 'The scan. # image: ct-subdural');
   await page.goto('/'); await expect(card(page, 'ct-subdural')).toContainText('Used in Casebook: A fall on the ward'); await expect(card(page, 'ecg-af-fast')).toContainText('In Casebook, not used yet'); await expect(card(page, 'xray-hip')).not.toContainText('Casebook');
   await card(page, 'ct-subdural').getByRole('button', { name: /^Delete / }).click(); await expect(dialog(page).getByRole('listitem')).toHaveText(['A fall on the ward']); await expect(dialog(page).getByRole('button', { name: 'Delete' })).toHaveCount(0); await wcag(page); await dialog(page).getByRole('button', { name: 'Close' }).last().click();
-  const r = await page.request.delete('/__items/ct-subdural', { headers: { origin: 'http://127.0.0.1:4790', 'x-casebook-media': '1' } }); expect(r.status()).toBe(409); expect((await r.json()).error).toBe('Casebook uses it in “A fall on the ward”');
+  const r = await page.request.delete('/__items/ct-subdural', { headers: { origin: APP, 'x-casebook-media': '1' } }); expect(r.status()).toBe(409); expect((await r.json()).error).toBe('Casebook uses it in “A fall on the ward”');
   expect((await page.request.delete('/__items/ecg-af-fast', { headers: { origin: 'https://example.com', 'x-casebook-media': '1' } })).status()).toBe(403); expect(fs.existsSync(at('ct-subdural')) && fs.existsSync(at('ecg-af-fast'))).toBe(true);
   await card(page, 'ecg-af-fast').getByRole('button', { name: /^Delete / }).click(); await expect(dialog(page)).toContainText('Casebook keeps its own copy.'); await dialog(page).getByRole('button', { name: 'Delete' }).click(); await expect(card(page, 'ecg-af-fast')).toHaveCount(0);
 });

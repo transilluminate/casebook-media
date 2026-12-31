@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "xray-hand",
+  "title": "X-ray of a left hand, palm down",
+  "alt": "An X-ray of a left hand laid flat, fingers spread, from the fingertips to just above the wrist",
+  "source": {
+    "site": "wikimedia-commons",
+    "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_dorsoplantar_projection.jpg",
+    "author": "Mikael Häggström",
+    "saved": "2026-12-29"
+  },
+  "licence": "CC0 1.0",
+  "credit": [
+    {
+      "text": "Mikael Häggström, via "
+    },
+    {
+      "text": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_dorsoplantar_projection.jpg"
+    }
+  ],
+  "checked": null,
+  "kind": "image",
+  "media": {
+    "file": "image.jpg",
+    "sha256": "2a8981382fe70ee0f916e7e4f57986a58a8ed3b6716233eb2aeebfe3d5d18bef",
+    "width": 960,
+    "height": 1363
+  },
+  "marks": []
+}

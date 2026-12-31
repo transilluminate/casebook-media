@@ -12,7 +12,8 @@
 | `pnpm convert` | Rewrites items kept in an older form. Not needed to open them |
 | `pnpm demo` | Builds the [demo](https://transilluminate.org/casebook-media/) into `out/demo/`: no server, no models, saving only in the browser. GitHub does this on every push to `main` |
 | `pnpm schema` | Writes `format/item.schema.json`, for tools not written in TypeScript |
-| `pnpm test`, `pnpm test:e2e`, `pnpm typecheck` | Tests, browser tests, types |
+| `pnpm verify` | Everything GitHub runs, before you push: types, items, tests, and the demo in a browser |
+| `pnpm test`, `pnpm test:e2e`, `pnpm typecheck` | Tests, browser tests, types. GitHub doesn't run most of the browser tests, as some need the models: run those here |
 
 ## An item
 

@@ -24,13 +24,9 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm check
-      - run: pnpm test
       - run: pnpm exec playwright install --with-deps chromium
       # The other browser tests need the models or the ECG library, so they're run by hand.
-      - name: Build the demo and try it in a browser
-        run: pnpm test:e2e demo
+      - run: pnpm verify
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

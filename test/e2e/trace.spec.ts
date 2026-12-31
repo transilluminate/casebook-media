@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { APP } from '../ports.ts';
 import { readItem } from '../../format/store.ts';
 import { labelsOf } from '../../format/tree.ts';
 import { calm } from './calm.ts';
@@ -23,10 +24,10 @@ test.describe('with the model here', () => {
   test.beforeEach(() => test.setTimeout(90000));
   const ready = async (page: Page, id: string) => { await page.goto(`/#${id}`); await page.getByRole('button', { name: 'Trace', exact: true }).click(); await expect(page.getByRole('status')).toContainText('Drag a box round it.', { timeout: 60000 }); };
   test('a box on a CT becomes an outline of what is in it, there and then; another can be tried; and undone, there’s nothing', async ({ page }) => {
-    const away: string[] = []; page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1:4790') && !/^(blob|data):/.test(r.url())) away.push(r.url()); });
+    const away: string[] = []; page.on('request', (r) => { if (!r.url().startsWith(APP) && !/^(blob|data):/.test(r.url())) away.push(r.url()); });
     await ready(page, 'ct-subdural'); await box(page, [0.54, 0.32], [0.66, 0.52]); await expect(page.locator('.stage__working .spinner')).toBeVisible(); await wcag(page); await expect(label(page)).toBeVisible({ timeout: 60000 }); await expect(page.locator('.stage__working')).toHaveCount(0); await expect(page.locator('.details__what')).toHaveText('Area'); await wcag(page);
     const first = await line(page), more = page.getByRole('button', { name: 'Try another outline' }); if (await more.count()) { await more.click(); expect(await line(page)).not.toBe(first); }
-    await page.keyboard.press('ControlOrMeta+z'); while (await page.getByRole('button', { name: 'Undo' }).isEnabled()) await page.keyboard.press('ControlOrMeta+z'); await expect(label(page)).toHaveCount(0);
+    await page.keyboard.press('ControlOrMeta+z'); while (await page.getByRole('button', { name: 'Undo', exact: true }).isEnabled()) await page.keyboard.press('ControlOrMeta+z'); await expect(label(page)).toHaveCount(0);
     await page.getByRole('button', { name: 'Trace', exact: true }).click(); await box(page, [0.54, 0.32], [0.66, 0.52]); await expect(label(page)).toBeVisible({ timeout: 60000 });
     await page.getByRole('textbox', { name: 'Label' }).fill('Traced ventricle'); await page.getByRole('button', { name: 'Save' }).click(); await expect(page.getByRole('status')).toHaveText('Saved.');
     const s = disk('ct-subdural').find((m: any) => m.label === 'Traced ventricle').shapes[0], xs = s.points.map((p: number[]) => p[0]), ys = s.points.map((p: number[]) => p[1]);

@@ -1,11 +1,12 @@
 import fs from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { APP } from '../ports.ts';
 import { readItem } from '../../format/store.ts';
 import { all } from '../../format/tree.ts';
 
 // An assistant, by way of the server, working the page someone has open.
 const disk = (id: string) => { const r = readItem(`.cache/e2e/items/${id}`); expect(r.problems).toEqual([]); return r.item as any; };
-const errors: string[] = [], IDS = ['ct-subdural', 'xray-hip', 'xray-chest', 'aaa', 'ecg-af-fast'], AT = 'http://127.0.0.1:4790/mcp';
+const errors: string[] = [], IDS = ['ct-subdural', 'xray-hip', 'xray-chest', 'aaa', 'ecg-af-fast'], AT = `${APP}/mcp`;
 test.beforeEach(({ page }) => { for (const id of IDS) { fs.rmSync(`.cache/e2e/items/${id}`, { recursive: true, force: true }); fs.cpSync(`items/${id}`, `.cache/e2e/items/${id}`, { recursive: true }); } errors.length = 0; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); }); });
 test.afterEach(() => expect(errors).toEqual([]));
 let n = 0;
@@ -25,7 +26,7 @@ test('opened, looked at, marked up, undone and kept, all in the page that’s op
   await does('change_mark', { id: 'look-here', set: { describe: 'Effaced.', colour: null } }); await does('move_marks', { ids: ['box'], by: [0.1, 0], scale: 2 }); await does('undo'); await does('redo'); await does('arrange_marks', { ids: ['text', 'box'], how: 'group', label: 'Mine' }); await does('put_marks', { ids: ['group'], before: 'look-here' }); await does('set_words', { alt: 'A CT, changed.' }); expect(await does('save')).toBe('Saved.');
   const kept = disk('ct-subdural'), arrow = kept.marks.at(-1); expect(kept.alt).toBe('A CT, changed.'); expect(arrow).toMatchObject({ id: 'look-here', describe: 'Effaced.', by: { model: 'Test 1.0' }, shape: 'line', heads: 'end' }); expect(arrow.colour).toBeUndefined(); expect(kept.marks.at(-2)).toMatchObject({ label: 'Mine', shape: 'group' }); const box = all(kept.marks).find((m) => m.id === 'box') as any; expect(box.to[0] - box.from[0]).toBeCloseTo(0.4, 2); expect((box.from[0] + box.to[0]) / 2).toBeCloseTo(0.3, 2); expect(box.by.edited).toBe(true);
   // A person sees whose it is, and can take it back. Nor can it sign anything off.
-  await row(page, /Look here/).click(); await expect(page.locator('.details__what')).toHaveText('Arrow'); await does('delete_marks', { ids: ['look-here'] }); await expect(row(page, /Look here/)).toHaveCount(0); await page.getByRole('button', { name: 'Undo' }).click(); await expect(row(page, /Look here/)).toHaveCount(1); expect(await wont('set_words', { checked: { by: 'x', on: '2026-01-01' } })).toMatch(/Not understood/); expect(JSON.parse(await does('read_item')).checked).toBeNull();
+  await row(page, /Look here/).click(); await expect(page.locator('.details__what')).toHaveText('Arrow'); await does('delete_marks', { ids: ['look-here'] }); await expect(row(page, /Look here/)).toHaveCount(0); await page.getByRole('button', { name: 'Undo', exact: true }).click(); await expect(row(page, /Look here/)).toHaveCount(1); expect(await wont('set_words', { checked: { by: 'x', on: '2026-01-01' } })).toMatch(/Not understood/); expect(JSON.parse(await does('read_item')).checked).toBeNull();
 });
 test('shapes combined and cropped; redacting is only offered, and it waits while someone’s busy', async ({ page }) => {
   await start(page, '/#ct-subdural'); await does('add_marks', { model: 'T', marks: [{ id: 'a', shape: 'box', from: [0.3, 0.6], to: [0.5, 0.7] }, { id: 'b', shape: 'ellipse', at: [0.5, 0.65], r: [0.05, 0.05] }] }); expect(await does('arrange_marks', { ids: ['a', 'b'], how: 'cut', label: 'Bite' })).toMatch(/“Bite”, combined shape/);

@@ -1,9 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { DEMO as HERE } from '../ports.ts';
 import { calm } from './calm.ts';
 
 // The demo, as built: only files, in a folder of somebody's site.
-const HERE = 'http://127.0.0.1:4791/casebook-media/', wrong: string[] = [];
+const wrong: string[] = [];
 test.beforeEach(({ page }) => {
   wrong.length = 0; page.on('pageerror', (e) => wrong.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') wrong.push(m.text()); });
   page.on('request', (r) => { if (!r.url().startsWith(HERE) && !/^(data|blob):/.test(r.url())) wrong.push(`asked for ${r.url()}`); });

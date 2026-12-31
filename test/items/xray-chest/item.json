@@ -1,0 +1,39 @@
+{
+  "format": 2,
+  "id": "xray-chest",
+  "title": "Chest X-ray, from behind, young adult",
+  "alt": "A chest X-ray taken from behind. “Dx” marks the patient’s right, on the image’s left",
+  "source": {
+    "site": "wikimedia-commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
+    "author": "Mikael Häggström",
+    "saved": "2026-12-29"
+  },
+  "licence": "CC0 1.0",
+  "credit": [
+    {
+      "text": "Mikael Häggström, via "
+    },
+    {
+      "text": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg"
+    }
+  ],
+  "checked": null,
+  "kind": "image",
+  "media": {
+    "file": "image.jpg",
+    "sha256": "424e97ac8681fa2ecb9f2b646d128c097d7f773d3a3e40cf0e8dd034ae4ad71c",
+    "width": 960,
+    "height": 1098
+  },
+  "view": {
+    "crop": [
+      0,
+      0.0613,
+      1,
+      0.8964
+    ]
+  },
+  "marks": []
+}

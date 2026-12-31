@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { APP } from '../ports.ts';
 import { readItem } from '../../format/store.ts';
 import { all, find, labelsOf } from '../../format/tree.ts';
 
@@ -115,7 +116,7 @@ test('closer in, round the pointer; moved about by dragging; and back again', as
 });
 test('with nothing chosen, the panel is about the picture', async ({ page }) => {
   await open(page, 'ct-subdural'); const title = page.getByLabel('Title', { exact: true }); await expect(title).toBeVisible(); await expect(page.locator('.credit')).toContainText('CC BY-NC-SA 3.0'); await title.fill('Another title'); await expect(page.getByRole('heading', { level: 1 })).toHaveText('Another title');
-  await row(page, /Midline shift/).click(); await expect(title).toHaveCount(0); await page.locator('.stage__sheet').focus(); await page.keyboard.press('Escape'); await expect(title).toBeVisible(); await page.getByRole('button', { name: 'Undo' }).click();
+  await row(page, /Midline shift/).click(); await expect(title).toHaveCount(0); await page.locator('.stage__sheet').focus(); await page.keyboard.press('Escape'); await expect(title).toBeVisible(); await page.getByRole('button', { name: 'Undo', exact: true }).click();
 });
 test('the picture’s real edge shows, all the way round', async ({ page }) => {
   await open(page, 'ct-subdural'); const s = (await page.locator('.stage__sheet').boundingBox())!, f = (await page.locator('.stage-frame').boundingBox())!; expect(s.x - f.x).toBeGreaterThan(8); expect(s.y - f.y).toBeGreaterThan(8); expect(f.x + f.width - s.x - s.width).toBeGreaterThan(8); expect(f.y + f.height - s.y - s.height).toBeGreaterThan(8); expect(s.width / s.height).toBeCloseTo(386 / 486, 2);
@@ -150,7 +151,7 @@ test('an image: draw round something, by hand, and it is an area', async ({ page
 });
 test('work is kept as you go, and what can’t be yet is still there after a look elsewhere', async ({ page }) => {
   await open(page, 'pvcs-two-shapes'); const n = () => disk('pvcs-two-shapes').marks[0].children.length, was = n(), first = row(page, /^Box/).first(); await first.click(); await page.getByRole('button', { name: 'Delete this' }).click();
-  await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeVisible(); await expect(page.getByRole('button', { name: 'Saved', exact: true })).toBeVisible({ timeout: 4000 }); expect(n()).toBe(was - 1); await page.getByRole('button', { name: 'Undo' }).click(); await expect.poll(n, { timeout: 4000 }).toBe(was);
+  await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeVisible(); await expect(page.getByRole('button', { name: 'Saved', exact: true })).toBeVisible({ timeout: 4000 }); expect(n()).toBe(was - 1); await page.getByRole('button', { name: 'Undo', exact: true }).click(); await expect.poll(n, { timeout: 4000 }).toBe(was);
   // Straight out of the door.
   await first.click(); await page.getByRole('button', { name: 'Delete this' }).click(); await page.getByRole('link', { name: 'Library', exact: true }).click(); await expect.poll(n).toBe(was - 1); await expect(page.getByText('unsaved changes')).toHaveCount(0);
   // A title is the one thing it can't do without.
@@ -186,11 +187,11 @@ test('a crop: the black border is found, an edge is moved, and only what’s sho
   // A mark made on the crop is kept as a place on the whole picture.
   await page.getByRole('button', { name: 'Box', exact: true }).click(); await drag(page, [0.4, 0.5], [0.6, 1]); await page.getByRole('textbox', { name: 'Label' }).fill('Low down'); await page.getByRole('button', { name: 'Save' }).click(); await expect(status(page)).toHaveText('Saved.');
   const kept = disk('xray-hip'); expect(kept.view.crop[3]).toBeCloseTo(0.75, 1); expect(kept.marks[0].to[1]).toBeCloseTo(kept.view.crop[3], 2); expect(fs.readFileSync('.cache/e2e/items/xray-hip/image.jpg').equals(file)).toBe(true);
-  await page.getByRole('button', { name: 'Crop', exact: true }).click(); await page.getByRole('button', { name: 'Whole picture' }).click(); await page.getByRole('button', { name: 'Done' }).click(); expect(await view()).toBe(whole); await page.getByRole('button', { name: 'Undo' }).click(); expect(await view()).not.toBe(whole);
+  await page.getByRole('button', { name: 'Crop', exact: true }).click(); await page.getByRole('button', { name: 'Whole picture' }).click(); await page.getByRole('button', { name: 'Done' }).click(); expect(await view()).toBe(whole); await page.getByRole('button', { name: 'Undo', exact: true }).click(); expect(await view()).not.toBe(whole);
 });
 test('nothing but its own page may change an item', async ({ request }) => {
   const item = JSON.parse(fs.readFileSync('.cache/e2e/items/ecg-af-fast/item.json', 'utf8')), put = (headers: Record<string, string>, data: unknown = { item, paths: null }, id = 'ecg-af-fast') => request.put(`/__items/${id}`, { headers: { 'content-type': 'application/json', ...headers }, data: JSON.stringify(data) }).then((r) => r.status());
-  const good = { origin: 'http://127.0.0.1:4790', 'x-casebook-media': '1' };
+  const good = { origin: APP, 'x-casebook-media': '1' };
   expect(await put({ ...good, origin: 'https://example.com' })).toBe(403); expect(await put({ origin: good.origin })).toBe(403); expect(await put(good, undefined, 'not-here')).toBe(404);
   expect(await put(good, { item: { ...item, marks: [{ id: 'm', shape: 'box', lead: 'II', from: 2, to: 1 }] }, paths: null })).toBe(400);
   expect(await put(good, { item: { ...item, licence: 'CC0 1.0' }, paths: null })).toBe(200); expect(disk('ecg-af-fast').licence).toBe('CC BY 4.0');

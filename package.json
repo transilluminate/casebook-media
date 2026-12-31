@@ -18,10 +18,11 @@
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "demo": "vite build --mode demo",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "verify": "pnpm typecheck && pnpm check && pnpm test && pnpm test:e2e demo"
   },
   "dependencies": {
-    "casebook-core": "github:transilluminate/casebook-core#v0.2.2",
+    "casebook-core": "github:transilluminate/casebook-core#v0.2.4",
     "lucide-preact": "1.90.0",
     "omggif": "1.0.10",
     "onnxruntime-web": "1.31.1",
