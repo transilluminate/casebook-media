@@ -1,4 +1,4 @@
-/** What a PTB-XL report says, in English. A machine wrote most of them, in German or Swedish, out of the same few hundred words. */
+/** Our best guess at what a PTB-XL report says, in English: words looked up in a list, not a translation. A machine wrote most of them, in German or Swedish, out of the same few hundred words. */
 
 /** One to a line. `*` is any ending. A `+` before or after the English joins it to what comes before or after; otherwise it's a finding of its own. The axes are as PTB-XL's own `heart_axis` has them. */
 const GERMAN = `

@@ -52,8 +52,8 @@ test('over beats already found, a drawing tool’s pointer is the one it has eve
   // What the arrow tool moves rather than covers says so.
   await tool('Arrow'); await page.mouse.click(x(6), y); await page.keyboard.press('Escape'); await tool('Arrow'); expect(await marks.locator('[data-arrow]').last().evaluate((e) => getComputedStyle(e).cursor)).toBe('move');
 });
-test('a report in German is put in English, with the German under it; one in English is left be', async ({ page }) => {
-  await standIn(page); await page.goto('/#ecg'); const said = page.locator('.ecg-find__one'); await expect(said).toContainText('Report: af'); await expect(said.locator('[lang]')).toHaveCount(0);
-  await page.getByRole('button', { name: /^101/ }).click(); await expect(said).toContainText('Report: Atrial fibrillation or flutter, normal axis, low voltage. Unconfirmed report.In German:'); await expect(said.locator('[lang=de]')).toHaveText('vorhofflimmern/-flattern lagetyp normal niederspannung 4.46 unbestätigter bericht');
-  await page.goto('/#ecg-first-degree-block'); await page.getByText('Source description').click(); await expect(page.locator('.about__says')).toContainText('Report: Sinus rhythm, first-degree AV block, normal axis'); await expect(page.locator('.about__says [lang=de]')).toContainText('sinusrhythmus a-v block i');
+test('a report in German has our guess at the English, and says so, with the original under it; one in English is left be', async ({ page }) => {
+  await standIn(page); await page.goto('/#ecg'); const said = page.locator('.ecg-find__one'); await expect(said).toContainText('Original report: af'); await expect(said.locator('[lang]')).toHaveCount(0);
+  await page.getByRole('button', { name: /^101/ }).click(); await expect(said).toContainText('Our best guess in English: Atrial fibrillation or flutter, normal axis, low voltage. Unconfirmed report.Original report:'); await expect(said.locator('[lang=de]')).toHaveText('vorhofflimmern/-flattern lagetyp normal niederspannung 4.46 unbestätigter bericht');
+  await page.goto('/#ecg-first-degree-block'); await page.getByText('Source description').click(); await expect(page.locator('.about__says')).toContainText('Our best guess in English: Sinus rhythm, first-degree AV block, normal axis'); await expect(page.locator('.about__says [lang=de]')).toContainText('sinusrhythmus a-v block i');
 });
