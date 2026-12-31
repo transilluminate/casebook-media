@@ -4,7 +4,9 @@
 
 ![An ultrasound clip, playing. The liver, kidney, bowel and free fluid are outlined, and the outlines move with them.](docs/pictures/ultrasound.webp)
 
-For teaching, never for diagnosis. It runs on your own computer.
+**[Try the demo](https://transilluminate.org/casebook-media/)** in your browser. It's for drawing on what's already there: finding, **Trace** and **Anatomy** need the full tool, which runs on your own computer.
+
+For teaching, never for diagnosis.
 
 ## Start
 
@@ -73,4 +75,8 @@ Press **Put in Casebook**, then paste the line it gives you into your case. [Mor
 - [Letting an assistant do it](docs/assistant.md): Claude can find, trace and label while you watch
 - [For developers](docs/developing.md): commands, the file format, and where things are
 
-<sub>Pictures: abdomen by Hjalti Már Björnsson and heart by Shahad Al Chalaby, both [The POCUS Atlas](https://www.thepocusatlas.com), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). ECG 14343 from [PTB-XL](https://physionet.org/content/ptb-xl/1.0.3/) (Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hand by Mikael Häggström, [Wikimedia Commons](https://commons.wikimedia.org), [CC0](https://creativecommons.org/publicdomain/zero/1.0/). CT from a [Radiopaedia.org](https://radiopaedia.org) case, courtesy of Sadikun Nabi, [rID: 180386](https://radiopaedia.org/cases/180386), [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Marks added to all; none has been checked by a clinician.</sub>
+## Licence
+
+The code is [MIT](LICENSE). **The pictures, clips and ECGs aren't**: each keeps its own licence, given in its `item.json` and on its page. Some are for non-commercial use only, and so are the `detected.json` files, which came from [FleXray](https://huggingface.co/VictorButoi/flexray).
+
+<sub>Pictures: abdomen by Hjalti Már Björnsson and heart by Shahad Al Chalaby, both [The POCUS Atlas](https://www.thepocusatlas.com), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). ECG 14343 from [PTB-XL](https://physionet.org/content/ptb-xl/1.0.3/) (Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hand by Mikael Häggström, [Wikimedia Commons](https://commons.wikimedia.org), [CC0](https://creativecommons.org/publicdomain/zero/1.0/). CT from a [Radiopaedia.org](https://radiopaedia.org) case, courtesy of Sadikun Nabi, [rID: 180386](https://radiopaedia.org/cases/180386), [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Marks added to all.</sub>

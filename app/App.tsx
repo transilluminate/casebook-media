@@ -31,7 +31,7 @@ export function App() {
       <Bar at={at} />
       <main class="page__main">
         {error ? <p class="error" role="alert">Couldn’t open the library: {error}.</p> : items ? (at === 'add' && !DEMO ? <Add onAdded={added} /> : at === 'ecg' && !DEMO ? <FindEcg onAdded={added} /> : at === 'clip' && !DEMO ? <FindClip onAdded={added} /> : <Library items={items} onDeleted={(id) => setItems((all) => all!.filter((i) => i.id !== id))} />) : <p class="quiet">Opening the library…</p>}
-        {DEMO && <p class="quiet demo-note">This is a demo: what you change stays in this browser.</p>}
+        {DEMO && <p class="quiet demo-note">This is a demo: what you change stays in this browser. The full tool also finds ECGs and clips, traces, and names the anatomy on X-rays. <a href="https://github.com/transilluminate/casebook-media">Get it on GitHub</a></p>}
       </main>
     </div>
   );

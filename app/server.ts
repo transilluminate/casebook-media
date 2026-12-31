@@ -153,29 +153,15 @@ export function items(root: string, cache: string, demo: boolean): Plugin {
   const models = path.join(cache, 'models/'), ptb = new PtbXl(path.join(cache, 'ptb-xl')), atlas = new Atlas(path.join(cache, 'pocus-atlas'));
   return {
     name: 'casebook-media-items',
-    enforce: 'post', // after Vite has made the page, so there is a page to pack everything into
     configureServer(server) { const pages = new Pages(server.ws); server.middlewares.use((req, res, next) => (req.url === '/mcp' ? void answerMcp(pages, req, res) : req.url?.startsWith('/__items/') ? void answer(root, atlas, req, res) : req.url?.startsWith('/__ecg/') ? void answerEcg(root, ptb, req, res) : req.url?.startsWith('/__clip/') ? void answerClip(root, atlas, req, res) : req.url?.startsWith('/__trace/') ? void answerTrace(models, req, res) : next())); },
     resolveId: (id) => (id === 'virtual:items' ? '\0items' : null),
     load(id) {
       if (id !== '\0items') return null;
       if (!demo) return 'export default null';
-      // The demo carries everything it shows. Only the files a page needs: not the sheet, which is worked out from the clip.
-      const all = itemDirs(root).map((d) => ({ d, item: readItem(d).item! })), files: Record<string, string> = {};
-      for (const { d, item } of all) for (const f of [item.media.file, ...(item.kind === 'clip' && item.derived ? [item.derived.tracks, ...(item.derived.sheet ? [item.derived.sheet.file] : [])] : [])]) files[`${item.id}/${f}`] = `data:${TYPES[f.split('.').pop()!]};base64,${fs.readFileSync(path.join(d, f)).toString('base64')}`;
-      return `export default JSON.parse(${JSON.stringify(JSON.stringify({ items: all.map((a) => a.item), files }))})`;
-    },
-    // One file, so it can be opened or sent as it is.
-    generateBundle(_, bundle) {
-      if (!demo) return;
-      const html = Object.values(bundle).find((f) => f.fileName.endsWith('.html'));
-      if (html?.type !== 'asset') return;
-      let page = String(html.source);
-      for (const [name, f] of Object.entries(bundle)) {
-        if (f.type === 'chunk') page = page.replace(/<script type="module"[^>]*><\/script>/, '').replace('</body>', () => `<script type="module">${f.code.replace(/<\/script/g, '<\\/script')}</script></body>`);
-        else if (name.endsWith('.css')) page = page.replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${String(f.source)}</style>`);
-        if (f !== html) delete bundle[name];
-      }
-      html.source = page;
+      // The demo is only files, with no server to ask. It gets the ones a page needs, beside it.
+      const all = itemDirs(root).map((d) => ({ d, item: readItem(d).item! }));
+      for (const { d, item } of all) for (const f of [item.media.file, ...(item.kind === 'clip' && item.derived ? [item.derived.tracks, ...(item.derived.sheet ? [item.derived.sheet.file] : [])] : [])]) this.emitFile({ type: 'asset', fileName: `items/${item.id}/${f}`, source: fs.readFileSync(path.join(d, f)) });
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(all.map((a) => a.item)))})`;
     },
   };
 }

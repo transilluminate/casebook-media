@@ -1,4 +1,4 @@
-/** Where items come from: the server on this machine, or, in the demo page, the page itself and this browser. */
+/** Where items come from: the server on this machine, or, in the demo, files beside the page and this browser. */
 import embedded from 'virtual:items';
 import { FOUND_BY, unpacked, packed, type Detected, type Found } from '../draw/anatomy.ts';
 import type { ClipItem, ImageItem, Item, Signal, Tracks } from '../format/schema.ts';
@@ -14,16 +14,11 @@ const KEPT = 'casebook-media:items';
 const kept = (): Record<string, Item> => { try { return JSON.parse(localStorage.getItem(KEPT) ?? '{}'); } catch { return {}; } };
 
 export async function listItems(): Promise<Item[]> {
-  if (embedded) { const mine = kept(); return embedded.items.map((i) => (mine[i.id] ? { ...i, marks: upgrade(mine[i.id]).json.marks, title: mine[i.id]!.title, alt: mine[i.id]!.alt, checked: mine[i.id]!.checked } as Item : i)); }
+  if (embedded) { const mine = kept(); return embedded.map((i) => (mine[i.id] ? { ...i, marks: upgrade(mine[i.id]).json.marks, title: mine[i.id]!.title, alt: mine[i.id]!.alt, checked: mine[i.id]!.checked } as Item : i)); }
   return (await ask('/__items/list')).json();
 }
-export const fileUrl = (id: string, file: string) => (embedded ? embedded.files[`${id}/${file}`]! : `/__items/${id}/${file}`);
-/** A data: address is unpacked here, not fetched: a strict page (such as one shared from claude.ai) blocks that. */
-async function bytes(id: string, file: string): Promise<Uint8Array<ArrayBuffer>> {
-  const url = fileUrl(id, file);
-  if (url.startsWith('data:')) return Uint8Array.from(atob(url.slice(url.indexOf(',') + 1)), (c) => c.charCodeAt(0));
-  return new Uint8Array(await (await ask(url)).arrayBuffer());
-}
+export const fileUrl = (id: string, file: string) => `${DEMO ? '' : '/__'}items/${id}/${file}`;
+const bytes = async (id: string, file: string) => new Uint8Array(await (await ask(fileUrl(id, file))).arrayBuffer());
 const json = async <T,>(id: string, file: string) => JSON.parse(new TextDecoder().decode(await bytes(id, file))) as T;
 const once = new Map<string, Promise<unknown>>();
 const keep = <T,>(key: string, get: () => Promise<T>) => { if (!once.has(key)) { const p = get(); p.catch(() => once.delete(key)); once.set(key, p); } return once.get(key) as Promise<T>; };
@@ -33,7 +28,7 @@ export const loadBytes = (i: Item) => keep(`${i.id}/b/${i.media.sha256}`, () => 
 export const loadTracks = (i: Item) => (i.kind === 'clip' && i.derived ? json<Tracks>(i.id, i.derived.tracks).catch(() => null) : Promise.resolve(null));
 
 /** A still picture's address. It has the picture's fingerprint on the end, so one that's been redacted isn't shown from memory as it was. */
-export const pictureUrl = (i: ImageItem) => (embedded ? fileUrl(i.id, i.media.file) : `${fileUrl(i.id, i.media.file)}?${i.media.sha256.slice(0, 12)}`);
+export const pictureUrl = (i: ImageItem) => `${fileUrl(i.id, i.media.file)}?${i.media.sha256.slice(0, 12)}`;
 const JSONS = { 'content-type': 'application/json', 'x-casebook-media': '1' };
 /** What was found on it before, if anything was, and it's still the same picture. If it would be found better now, it counts as not yet looked at. */
 export async function loadDetected(i: Item): Promise<{ looks: string[]; guess: string; found: Found[] } | null> {

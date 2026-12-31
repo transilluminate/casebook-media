@@ -2,7 +2,9 @@
   "name": "casebook-media",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=26"
   },

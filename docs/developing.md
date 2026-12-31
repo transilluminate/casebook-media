@@ -10,7 +10,7 @@
 | `pnpm bring` | Brings in an item from PhysioNet, Casebook or the Clip studio. Run it bare to see how |
 | `pnpm give <id>` | Prints an item as YAML: the same tree as its file |
 | `pnpm convert` | Rewrites items kept in an older form. Not needed to open them |
-| `pnpm demo` | Builds `out/demo/index.html`: the whole thing in one file, saving only in the browser |
+| `pnpm demo` | Builds the [demo](https://transilluminate.org/casebook-media/) into `out/demo/`: no server, no models, saving only in the browser. GitHub does this on every push to `main` |
 | `pnpm schema` | Writes `format/item.schema.json`, for tools not written in TypeScript |
 | `pnpm test`, `pnpm test:e2e`, `pnpm typecheck` | Tests, browser tests, types |
 

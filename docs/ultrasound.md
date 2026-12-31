@@ -41,6 +41,6 @@ Pick **Trace** on a picture or clip, and drag a box round something. Its outline
 
 - The first time, it asks to download a model (78 MB, or 62 MB for a computer without a suitable graphics chip) into `.cache/models`. It comes from one fixed version and is checked before it's kept. After that nothing is fetched, and pictures never leave the computer.
 - The model is [SAM 2.1 tiny](https://github.com/facebookresearch/sam2) by Meta, Apache 2.0, [converted to ONNX by the ONNX community](https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX). It runs in the page with [ONNX Runtime Web](https://onnxruntime.ai) (MIT).
-- The demo hasn't got it, since that's a single page with nothing to serve the model.
+- The demo hasn't got it, since it has nothing to serve the model.
 
 Everything else is as in [Drawing](drawing.md).
