@@ -22,7 +22,7 @@
     "verify": "pnpm typecheck && pnpm check && pnpm test && pnpm test:e2e demo"
   },
   "dependencies": {
-    "casebook-core": "github:transilluminate/casebook-core#v0.2.4",
+    "casebook-core": "github:transilluminate/casebook-core#v0.2.5",
     "lucide-preact": "1.90.0",
     "omggif": "1.0.10",
     "onnxruntime-web": "1.31.1",
